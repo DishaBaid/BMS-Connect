@@ -89,7 +89,7 @@ class DashboardScreen extends ConsumerWidget {
     if (role == 'student') {
       actions.addAll([
         _ActionItem(Icons.calendar_month_outlined, 'Attendance', () => GoRouter.of(context).push('/view-attendance')),
-        _ActionItem(Icons.analytics_outlined, 'Academics', () {}),
+        _ActionItem(Icons.analytics_outlined, 'Academics', () => GoRouter.of(context).push('/academics')),
         _ActionItem(Icons.article_outlined, 'Apply Leave', () {}),
         _ActionItem(Icons.security_outlined, 'Request Role', () {
           showModalBottomSheet(
@@ -105,7 +105,7 @@ class DashboardScreen extends ConsumerWidget {
     } else if (role == 'teacher') {
       actions.addAll([
         _ActionItem(Icons.edit_calendar_rounded, 'Mark Attendance', () => GoRouter.of(context).push('/mark-attendance')),
-        _ActionItem(Icons.grade_rounded, 'Upload Marks', () {}),
+        _ActionItem(Icons.grade_rounded, 'Upload Marks', () => GoRouter.of(context).push('/upload-marks')),
         _ActionItem(Icons.security_outlined, 'Request Role', () {
           showModalBottomSheet(
             context: context,

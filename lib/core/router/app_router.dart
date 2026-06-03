@@ -12,6 +12,8 @@ import '../../features/dashboard/dashboard_screen.dart';
 import '../../features/user_management/presentation/approval_queue_screen.dart';
 import '../../features/attendance/presentation/mark_attendance_screen.dart';
 import '../../features/attendance/presentation/view_attendance_screen.dart';
+import '../../features/academics/presentation/upload_marks_screen.dart';
+import '../../features/academics/presentation/academics_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final authState = ref.watch(authStateProvider);
@@ -107,6 +109,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RouteNames.viewAttendance,
         builder: (context, state) => const ViewAttendanceScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.academics,
+        builder: (context, state) => const AcademicsScreen(),
+      ),
+      GoRoute(
+        path: '/upload-marks',
+        builder: (context, state) => const UploadMarksScreen(),
       ),
     ],
   );
