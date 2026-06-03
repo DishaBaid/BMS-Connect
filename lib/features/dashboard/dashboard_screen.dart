@@ -88,7 +88,7 @@ class DashboardScreen extends ConsumerWidget {
 
     if (role == 'student') {
       actions.addAll([
-        _ActionItem(Icons.calendar_month_outlined, 'Attendance', () {}),
+        _ActionItem(Icons.calendar_month_outlined, 'Attendance', () => GoRouter.of(context).push('/view-attendance')),
         _ActionItem(Icons.analytics_outlined, 'Academics', () {}),
         _ActionItem(Icons.article_outlined, 'Apply Leave', () {}),
         _ActionItem(Icons.security_outlined, 'Request Role', () {
@@ -104,7 +104,7 @@ class DashboardScreen extends ConsumerWidget {
       ]);
     } else if (role == 'teacher') {
       actions.addAll([
-        _ActionItem(Icons.edit_calendar_rounded, 'Mark Attendance', () {}),
+        _ActionItem(Icons.edit_calendar_rounded, 'Mark Attendance', () => GoRouter.of(context).push('/mark-attendance')),
         _ActionItem(Icons.grade_rounded, 'Upload Marks', () {}),
         _ActionItem(Icons.security_outlined, 'Request Role', () {
           showModalBottomSheet(
@@ -119,7 +119,7 @@ class DashboardScreen extends ConsumerWidget {
       ]);
     } else if (role == 'hod') {
       actions.addAll([
-        _ActionItem(Icons.bar_chart_rounded, 'Dept Attendance', () {}),
+        _ActionItem(Icons.bar_chart_rounded, 'Dept Attendance', () => GoRouter.of(context).push('/view-attendance')),
         _ActionItem(Icons.verified_user_rounded, 'Role Approvals', () => GoRouter.of(context).push('/approvals')),
         _ActionItem(Icons.task_alt_rounded, 'Leave Approvals', () {}),
         _ActionItem(Icons.campaign_rounded, 'Publish Circular', () {}),
