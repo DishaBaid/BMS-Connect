@@ -34,13 +34,17 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
 
   void _submit() {
     if (_formKey.currentState!.validate()) {
-      ref.read(authStateProvider.notifier).signUp(
+      ref
+          .read(authStateProvider.notifier)
+          .signUp(
             email: _emailController.text.trim(),
             password: _passwordController.text.trim(),
             name: _nameController.text.trim(),
             department: _selectedDept,
             semester: _selectedRole == 'student' ? _selectedSem : null,
-            section: _selectedRole == 'student' ? _sectionController.text.trim().toUpperCase() : null,
+            section: _selectedRole == 'student'
+                ? _sectionController.text.trim().toUpperCase()
+                : null,
             primaryRole: _selectedRole,
           );
     }
@@ -72,7 +76,9 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       ),
                       child: Text(
                         state.errorMessage ?? 'An error occurred',
-                        style: TextStyle(color: theme.colorScheme.onErrorContainer),
+                        style: TextStyle(
+                          color: theme.colorScheme.onErrorContainer,
+                        ),
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -84,7 +90,9 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       labelText: 'Full Name',
                       prefixIcon: Icon(Icons.person_outline),
                     ),
-                    validator: (value) => value == null || value.isEmpty ? 'Enter your name' : null,
+                    validator: (value) => value == null || value.isEmpty
+                        ? 'Enter your name'
+                        : null,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
@@ -94,8 +102,9 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       prefixIcon: Icon(Icons.email_outlined),
                     ),
                     keyboardType: TextInputType.emailAddress,
-                    validator: (value) =>
-                        value == null || !value.contains('@') ? 'Enter a valid email' : null,
+                    validator: (value) => value == null || !value.contains('@')
+                        ? 'Enter a valid email'
+                        : null,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
@@ -105,8 +114,9 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       prefixIcon: Icon(Icons.lock_outlined),
                     ),
                     obscureText: true,
-                    validator: (value) =>
-                        value == null || value.length < 6 ? 'Password must be 6+ chars' : null,
+                    validator: (value) => value == null || value.length < 6
+                        ? 'Password must be 6+ chars'
+                        : null,
                   ),
                   const SizedBox(height: 16),
                   DropdownButtonFormField<String>(
@@ -116,10 +126,12 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       prefixIcon: Icon(Icons.assignment_ind_outlined),
                     ),
                     items: _roles
-                        .map((role) => DropdownMenuItem(
-                              value: role,
-                              child: Text(role.toUpperCase()),
-                            ))
+                        .map(
+                          (role) => DropdownMenuItem(
+                            value: role,
+                            child: Text(role.toUpperCase()),
+                          ),
+                        )
                         .toList(),
                     onChanged: (val) {
                       if (val != null) setState(() => _selectedRole = val);
@@ -133,10 +145,10 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       prefixIcon: Icon(Icons.lan_outlined),
                     ),
                     items: _depts
-                        .map((dept) => DropdownMenuItem(
-                              value: dept,
-                              child: Text(dept),
-                            ))
+                        .map(
+                          (dept) =>
+                              DropdownMenuItem(value: dept, child: Text(dept)),
+                        )
                         .toList(),
                     onChanged: (val) {
                       if (val != null) setState(() => _selectedDept = val);
@@ -151,10 +163,12 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         prefixIcon: Icon(Icons.format_list_numbered),
                       ),
                       items: List.generate(8, (index) => index + 1)
-                          .map((sem) => DropdownMenuItem(
-                                value: sem,
-                                child: Text('Semester $sem'),
-                              ))
+                          .map(
+                            (sem) => DropdownMenuItem(
+                              value: sem,
+                              child: Text('Semester $sem'),
+                            ),
+                          )
                           .toList(),
                       onChanged: (val) {
                         if (val != null) setState(() => _selectedSem = val);
@@ -167,13 +181,16 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         labelText: 'Section (e.g., CSE-A)',
                         prefixIcon: Icon(Icons.grid_view_rounded),
                       ),
-                      validator: (value) =>
-                          value == null || value.isEmpty ? 'Enter your class section' : null,
+                      validator: (value) => value == null || value.isEmpty
+                          ? 'Enter your class section'
+                          : null,
                     ),
                   ],
                   const SizedBox(height: 24),
                   ElevatedButton(
-                    onPressed: state.status == AuthStatus.loading ? null : _submit,
+                    onPressed: state.status == AuthStatus.loading
+                        ? null
+                        : _submit,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: theme.colorScheme.primary,
                       foregroundColor: theme.colorScheme.onPrimary,
@@ -186,9 +203,15 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         ? const SizedBox(
                             height: 20,
                             width: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
                           )
-                        : const Text('Register', style: TextStyle(fontWeight: FontWeight.bold)),
+                        : const Text(
+                            'Register',
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
                   ),
                 ],
               ),

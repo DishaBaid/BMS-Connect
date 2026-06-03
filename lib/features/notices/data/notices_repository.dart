@@ -12,16 +12,23 @@ class NoticesRepository {
 
   NoticesRepository(this._firestore);
 
-  DocumentReference get _collegeRef => _firestore.collection('colleges').doc('bmsce');
+  DocumentReference get _collegeRef =>
+      _firestore.collection('colleges').doc('bmsce');
 
   // Stream college notices (and optional department notices)
   Stream<List<NoticeModel>> getNotices({String? department}) {
-    var query = _collegeRef.collection('notices').orderBy('createdAt', descending: true);
+    var query = _collegeRef
+        .collection('notices')
+        .orderBy('createdAt', descending: true);
     return query.snapshots().map((snapshot) {
-      final list = snapshot.docs.map((doc) => NoticeModel.fromMap(doc.data(), doc.id)).toList();
+      final list = snapshot.docs
+          .map((doc) => NoticeModel.fromMap(doc.data(), doc.id))
+          .toList();
       if (department != null) {
         // Filter department-specific or general college notices
-        return list.where((n) => n.department == null || n.department == department).toList();
+        return list
+            .where((n) => n.department == null || n.department == department)
+            .toList();
       }
       return list;
     });

@@ -27,7 +27,9 @@ class SystemNotification {
       message: map['message'] ?? '',
       type: map['type'] ?? 'general',
       isRead: map['isRead'] ?? false,
-      createdAt: map['createdAt'] != null ? (map['createdAt'] as Timestamp).toDate() : DateTime.now(),
+      createdAt: map['createdAt'] != null
+          ? (map['createdAt'] as Timestamp).toDate()
+          : DateTime.now(),
     );
   }
 }

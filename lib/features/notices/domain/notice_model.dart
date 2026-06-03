@@ -32,7 +32,9 @@ class NoticeModel {
       department: map['department'],
       attachments: List<String>.from(map['attachments'] ?? []),
       authorName: map['authorName'] ?? 'Admin',
-      createdAt: map['createdAt'] != null ? (map['createdAt'] as Timestamp).toDate() : DateTime.now(),
+      createdAt: map['createdAt'] != null
+          ? (map['createdAt'] as Timestamp).toDate()
+          : DateTime.now(),
       readBy: List<String>.from(map['readBy'] ?? []),
     );
   }

@@ -43,7 +43,9 @@ class PendingApprovalScreen extends ConsumerWidget {
               ElevatedButton.icon(
                 onPressed: () {
                   if (state.userModel != null) {
-                    ref.read(authStateProvider.notifier).reloadUser(state.userModel!.uid);
+                    ref
+                        .read(authStateProvider.notifier)
+                        .reloadUser(state.userModel!.uid);
                   }
                 },
                 icon: const Icon(Icons.refresh),

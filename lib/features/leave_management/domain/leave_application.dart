@@ -35,14 +35,20 @@ class LeaveApplication {
       studentId: map['studentId'] ?? '',
       studentName: map['studentName'] ?? '',
       department: map['department'] ?? '',
-      startDate: map['startDate'] != null ? (map['startDate'] as Timestamp).toDate() : DateTime.now(),
-      endDate: map['endDate'] != null ? (map['endDate'] as Timestamp).toDate() : DateTime.now(),
+      startDate: map['startDate'] != null
+          ? (map['startDate'] as Timestamp).toDate()
+          : DateTime.now(),
+      endDate: map['endDate'] != null
+          ? (map['endDate'] as Timestamp).toDate()
+          : DateTime.now(),
       reason: map['reason'] ?? '',
       status: map['status'] ?? 'pending',
       documentUrl: map['documentUrl'],
       reviewerId: map['reviewerId'],
       reviewerComments: map['reviewerComments'],
-      createdAt: map['createdAt'] != null ? (map['createdAt'] as Timestamp).toDate() : DateTime.now(),
+      createdAt: map['createdAt'] != null
+          ? (map['createdAt'] as Timestamp).toDate()
+          : DateTime.now(),
     );
   }
 

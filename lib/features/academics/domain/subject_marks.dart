@@ -39,7 +39,9 @@ class SubjectMarks {
       see: (map['see'] ?? 0.0) as double,
       totalMarks: (map['totalMarks'] ?? 0.0) as double,
       grade: map['grade'] ?? 'F',
-      lastUpdated: map['lastUpdated'] != null ? (map['lastUpdated'] as Timestamp).toDate() : DateTime.now(),
+      lastUpdated: map['lastUpdated'] != null
+          ? (map['lastUpdated'] as Timestamp).toDate()
+          : DateTime.now(),
     );
   }
 

@@ -12,7 +12,8 @@ class AcademicsRepository {
 
   AcademicsRepository(this._firestore);
 
-  DocumentReference get _collegeRef => _firestore.collection('colleges').doc('bmsce');
+  DocumentReference get _collegeRef =>
+      _firestore.collection('colleges').doc('bmsce');
 
   // Stream subcollection of subject marks for a student
   Stream<List<SubjectMarks>> getSubjectMarks(String studentId) {
@@ -21,14 +22,19 @@ class AcademicsRepository {
         .doc(studentId)
         .collection('subjects')
         .snapshots()
-        .map((snapshot) => snapshot.docs
-            .map((doc) => SubjectMarks.fromMap(doc.data(), doc.id))
-            .toList());
+        .map(
+          (snapshot) => snapshot.docs
+              .map((doc) => SubjectMarks.fromMap(doc.data(), doc.id))
+              .toList(),
+        );
   }
 
   // Stream overall GPA / CGPA summary
   Stream<DocumentSnapshot> getAcademicSummary(String studentId) {
-    return _collegeRef.collection('academic_records').doc(studentId).snapshots();
+    return _collegeRef
+        .collection('academic_records')
+        .doc(studentId)
+        .snapshots();
   }
 
   // Upload or update marks for a student and notify
@@ -48,12 +54,19 @@ class AcademicsRepository {
 
     final total = (cie1 + cie2 + cie3) / 3 + assignment + lab + see;
     String grade = 'F';
-    if (total >= 90) grade = 'O';
-    else if (total >= 80) grade = 'A+';
-    else if (total >= 70) grade = 'A';
-    else if (total >= 60) grade = 'B+';
-    else if (total >= 50) grade = 'B';
-    else if (total >= 40) grade = 'C';
+    if (total >= 90) {
+      grade = 'O';
+    } else if (total >= 80) {
+      grade = 'A+';
+    } else if (total >= 70) {
+      grade = 'A';
+    } else if (total >= 60) {
+      grade = 'B+';
+    } else if (total >= 50) {
+      grade = 'B';
+    } else if (total >= 40) {
+      grade = 'C';
+    }
 
     final marksRef = _collegeRef
         .collection('academic_records')
@@ -78,13 +91,12 @@ class AcademicsRepository {
     batch.set(marksRef, marks.toMap(), SetOptions(merge: true));
 
     // Update overall summaries (mocking GPA update calculations)
-    final summaryRef = _collegeRef.collection('academic_records').doc(studentId);
+    final summaryRef = _collegeRef
+        .collection('academic_records')
+        .doc(studentId);
     batch.set(summaryRef, {
       'cgpa': 8.8, // Calculated average CGPA
-      'gpa': {
-        '1': 8.5,
-        '2': 8.9,
-      }
+      'gpa': {'1': 8.5, '2': 8.9},
     }, SetOptions(merge: true));
 
     // Add in-app notification trigger
@@ -92,7 +104,8 @@ class AcademicsRepository {
     batch.set(notifRef, {
       'targetUserId': studentId,
       'title': 'Academic Marks Uploaded',
-      'message': 'Your marks for $subjectName have been uploaded. Grade: $grade',
+      'message':
+          'Your marks for $subjectName have been uploaded. Grade: $grade',
       'type': 'marks',
       'isRead': false,
       'createdAt': FieldValue.serverTimestamp(),

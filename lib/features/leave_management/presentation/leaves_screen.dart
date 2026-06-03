@@ -14,15 +14,22 @@ class LeavesScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     if (user == null) {
-      return const Scaffold(body: Center(child: Text('User profile loading...')));
+      return const Scaffold(
+        body: Center(child: Text('User profile loading...')),
+      );
     }
 
-    final isStaff = user.primaryRole == 'hod' || user.primaryRole == 'college_admin' || user.primaryRole == 'staff';
+    final isStaff =
+        user.primaryRole == 'hod' ||
+        user.primaryRole == 'college_admin' ||
+        user.primaryRole == 'staff';
 
     return Scaffold(
       appBar: AppBar(title: const Text('Leave Management')),
       body: StreamBuilder(
-        stream: isStaff ? repo.getPendingLeavesForDept(user.department) : repo.getLeavesForStudent(user.uid),
+        stream: isStaff
+            ? repo.getPendingLeavesForDept(user.department)
+            : repo.getLeavesForStudent(user.uid),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
@@ -39,7 +46,7 @@ class LeavesScreen extends ConsumerWidget {
             itemBuilder: (context, index) {
               final leave = leaves[index];
               return Card(
-                margin: const EdgeInsets.bottom(12),
+                margin: const EdgeInsets.only(bottom: 12),
                 child: Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: Column(
@@ -50,18 +57,25 @@ class LeavesScreen extends ConsumerWidget {
                         children: [
                           Text(
                             isStaff ? leave.studentName : 'Leave Request',
-                            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                           _buildStatusChip(leave.status, theme),
                         ],
                       ),
                       const SizedBox(height: 8),
-                      Text('Duration: ${leave.startDate.day}/${leave.startDate.month}/${leave.startDate.year} to ${leave.endDate.day}/${leave.endDate.month}/${leave.endDate.year}'),
+                      Text(
+                        'Duration: ${leave.startDate.day}/${leave.startDate.month}/${leave.startDate.year} to ${leave.endDate.day}/${leave.endDate.month}/${leave.endDate.year}',
+                      ),
                       const SizedBox(height: 8),
                       Text('Reason: "${leave.reason}"'),
                       if (leave.reviewerComments != null) ...[
                         const SizedBox(height: 8),
-                        Text('Review Note: "${leave.reviewerComments}"', style: const TextStyle(fontStyle: FontStyle.italic)),
+                        Text(
+                          'Review Note: "${leave.reviewerComments}"',
+                          style: const TextStyle(fontStyle: FontStyle.italic),
+                        ),
                       ],
                       if (isStaff && leave.status == 'pending') ...[
                         const SizedBox(height: 16),
@@ -77,8 +91,10 @@ class LeavesScreen extends ConsumerWidget {
                                 comments: 'Rejected by HOD/Admin',
                               ),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: theme.colorScheme.errorContainer,
-                                foregroundColor: theme.colorScheme.onErrorContainer,
+                                backgroundColor:
+                                    theme.colorScheme.errorContainer,
+                                foregroundColor:
+                                    theme.colorScheme.onErrorContainer,
                               ),
                               child: const Text('Reject'),
                             ),
@@ -92,13 +108,15 @@ class LeavesScreen extends ConsumerWidget {
                                 comments: 'Approved by HOD/Admin',
                               ),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: theme.colorScheme.primaryContainer,
-                                foregroundColor: theme.colorScheme.onPrimaryContainer,
+                                backgroundColor:
+                                    theme.colorScheme.primaryContainer,
+                                foregroundColor:
+                                    theme.colorScheme.onPrimaryContainer,
                               ),
                               child: const Text('Approve'),
                             ),
                           ],
-                        )
+                        ),
                       ],
                     ],
                   ),
@@ -135,8 +153,18 @@ class LeavesScreen extends ConsumerWidget {
     }
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(12)),
-      child: Text(status.toUpperCase(), style: TextStyle(color: text, fontWeight: FontWeight.bold, fontSize: 10)),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Text(
+        status.toUpperCase(),
+        style: TextStyle(
+          color: text,
+          fontWeight: FontWeight.bold,
+          fontSize: 10,
+        ),
+      ),
     );
   }
 }

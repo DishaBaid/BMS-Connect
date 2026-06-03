@@ -20,7 +20,10 @@ class _RequestRoleSheetState extends ConsumerState<RequestRoleSheet> {
     {'value': 'club_president', 'label': 'Club President'},
     {'value': 'placement_coordinator', 'label': 'Placement Coordinator'},
     {'value': 'research_mentor', 'label': 'Research Mentor'},
-    {'value': 'department_representative', 'label': 'Department Representative'},
+    {
+      'value': 'department_representative',
+      'label': 'Department Representative',
+    },
     {'value': 'lab_assistant', 'label': 'Lab Assistant'},
   ];
 
@@ -33,7 +36,9 @@ class _RequestRoleSheetState extends ConsumerState<RequestRoleSheet> {
   void _submit() async {
     if (_formKey.currentState!.validate()) {
       final user = ref.read(authStateProvider).userModel!;
-      await ref.read(adminRepositoryProvider).submitRoleRequest(
+      await ref
+          .read(adminRepositoryProvider)
+          .submitRoleRequest(
             userId: user.uid,
             userName: user.name,
             role: _selectedRole,
@@ -42,7 +47,9 @@ class _RequestRoleSheetState extends ConsumerState<RequestRoleSheet> {
       if (mounted) {
         Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Custom role request submitted for verification.')),
+          const SnackBar(
+            content: Text('Custom role request submitted for verification.'),
+          ),
         );
       }
     }
@@ -67,7 +74,9 @@ class _RequestRoleSheetState extends ConsumerState<RequestRoleSheet> {
           children: [
             Text(
               'Request Custom Role',
-              style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 20),
@@ -78,10 +87,12 @@ class _RequestRoleSheetState extends ConsumerState<RequestRoleSheet> {
                 prefixIcon: Icon(Icons.security_outlined),
               ),
               items: _customRoles
-                  .map((role) => DropdownMenuItem(
-                        value: role['value'],
-                        child: Text(role['label']!),
-                      ))
+                  .map(
+                    (role) => DropdownMenuItem(
+                      value: role['value'],
+                      child: Text(role['label']!),
+                    ),
+                  )
                   .toList(),
               onChanged: (val) {
                 if (val != null) setState(() => _selectedRole = val);
@@ -95,8 +106,9 @@ class _RequestRoleSheetState extends ConsumerState<RequestRoleSheet> {
                 prefixIcon: Icon(Icons.edit_note_outlined),
               ),
               maxLines: 3,
-              validator: (value) =>
-                  value == null || value.isEmpty ? 'Please supply a justification' : null,
+              validator: (value) => value == null || value.isEmpty
+                  ? 'Please supply a justification'
+                  : null,
             ),
             const SizedBox(height: 24),
             ElevatedButton(
@@ -105,9 +117,14 @@ class _RequestRoleSheetState extends ConsumerState<RequestRoleSheet> {
                 backgroundColor: theme.colorScheme.primary,
                 foregroundColor: theme.colorScheme.onPrimary,
                 padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
-              child: const Text('Submit Request', style: TextStyle(fontWeight: FontWeight.bold)),
+              child: const Text(
+                'Submit Request',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
             ),
             const SizedBox(height: 24),
           ],

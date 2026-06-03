@@ -31,7 +31,9 @@ class EventModel {
       title: map['title'] ?? '',
       description: map['description'] ?? '',
       bannerUrl: map['bannerUrl'] ?? '',
-      date: map['date'] != null ? (map['date'] as Timestamp).toDate() : DateTime.now(),
+      date: map['date'] != null
+          ? (map['date'] as Timestamp).toDate()
+          : DateTime.now(),
       location: map['location'] ?? '',
       category: map['category'] ?? 'cultural',
       registrationLink: map['registrationLink'],

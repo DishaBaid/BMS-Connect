@@ -44,8 +44,12 @@ class UserModel {
       assignedRoles: List<String>.from(map['assignedRoles'] ?? []),
       approvalStatus: map['approvalStatus'] ?? 'pending',
       approvedBy: map['approvedBy'],
-      approvedAt: map['approvedAt'] != null ? (map['approvedAt'] as dynamic).toDate() : null,
-      createdAt: map['createdAt'] != null ? (map['createdAt'] as dynamic).toDate() : DateTime.now(),
+      approvedAt: map['approvedAt'] != null
+          ? (map['approvedAt'] as dynamic).toDate()
+          : null,
+      createdAt: map['createdAt'] != null
+          ? (map['createdAt'] as dynamic).toDate()
+          : DateTime.now(),
       fcmToken: map['fcmToken'],
     );
   }

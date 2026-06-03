@@ -13,7 +13,8 @@ class AttendanceRepository {
 
   AttendanceRepository(this._firestore);
 
-  DocumentReference get _collegeRef => _firestore.collection('colleges').doc('bmsce');
+  DocumentReference get _collegeRef =>
+      _firestore.collection('colleges').doc('bmsce');
 
   // Load students for marking attendance
   Future<List<UserModel>> getStudentsByClass({
@@ -46,9 +47,12 @@ class AttendanceRepository {
     required List<String> absentStudentIds,
   }) async {
     final batch = _firestore.batch();
-    
-    final attendanceDocId = '${department}_${semester}_${section}_${subject.replaceAll(" ", "_")}_${DateTime.now().millisecondsSinceEpoch}';
-    final attendanceRef = _collegeRef.collection('attendance').doc(attendanceDocId);
+
+    final attendanceDocId =
+        '${department}_${semester}_${section}_${subject.replaceAll(" ", "_")}_${DateTime.now().millisecondsSinceEpoch}';
+    final attendanceRef = _collegeRef
+        .collection('attendance')
+        .doc(attendanceDocId);
 
     final record = AttendanceRecord(
       id: attendanceDocId,
@@ -98,9 +102,11 @@ class AttendanceRepository {
         .collection('attendance')
         .where('presentStudents', arrayContains: studentId)
         .snapshots()
-        .map((snapshot) => snapshot.docs
-            .map((doc) => AttendanceRecord.fromMap(doc.data(), doc.id))
-            .toList());
+        .map(
+          (snapshot) => snapshot.docs
+              .map((doc) => AttendanceRecord.fromMap(doc.data(), doc.id))
+              .toList(),
+        );
   }
 
   // Helper to also fetch general logs where student was absent
@@ -109,8 +115,10 @@ class AttendanceRepository {
         .collection('attendance')
         .where('absentStudents', arrayContains: studentId)
         .snapshots()
-        .map((snapshot) => snapshot.docs
-            .map((doc) => AttendanceRecord.fromMap(doc.data(), doc.id))
-            .toList());
+        .map(
+          (snapshot) => snapshot.docs
+              .map((doc) => AttendanceRecord.fromMap(doc.data(), doc.id))
+              .toList(),
+        );
   }
 }

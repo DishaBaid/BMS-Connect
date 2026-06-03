@@ -14,7 +14,9 @@ class EventsScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     if (user == null) {
-      return const Scaffold(body: Center(child: Text('User profile loading...')));
+      return const Scaffold(
+        body: Center(child: Text('User profile loading...')),
+      );
     }
 
     return Scaffold(
@@ -28,7 +30,9 @@ class EventsScreen extends ConsumerWidget {
           final events = snapshot.data ?? [];
 
           if (events.isEmpty) {
-            return const Center(child: Text('No active college events listed right now.'));
+            return const Center(
+              child: Text('No active college events listed right now.'),
+            );
           }
 
           return ListView.builder(
@@ -38,7 +42,7 @@ class EventsScreen extends ConsumerWidget {
               final event = events[index];
               return Card(
                 clipBehavior: Clip.antiAlias,
-                margin: const EdgeInsets.bottom(16),
+                margin: const EdgeInsets.only(bottom: 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -48,7 +52,9 @@ class EventsScreen extends ConsumerWidget {
                       color: theme.colorScheme.primaryContainer,
                       alignment: Alignment.center,
                       child: Icon(
-                        event.category == 'workshop' ? Icons.computer : Icons.celebration,
+                        event.category == 'workshop'
+                            ? Icons.computer
+                            : Icons.celebration,
                         size: 48,
                         color: theme.colorScheme.onPrimaryContainer,
                       ),
@@ -62,7 +68,10 @@ class EventsScreen extends ConsumerWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 4,
+                                ),
                                 decoration: BoxDecoration(
                                   color: theme.colorScheme.secondaryContainer,
                                   borderRadius: BorderRadius.circular(8),
@@ -70,7 +79,8 @@ class EventsScreen extends ConsumerWidget {
                                 child: Text(
                                   event.category.toUpperCase(),
                                   style: TextStyle(
-                                    color: theme.colorScheme.onSecondaryContainer,
+                                    color:
+                                        theme.colorScheme.onSecondaryContainer,
                                     fontSize: 10,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -85,12 +95,16 @@ class EventsScreen extends ConsumerWidget {
                           const SizedBox(height: 12),
                           Text(
                             event.title,
-                            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                           const SizedBox(height: 6),
                           Text(
                             'Date: ${event.date.day}/${event.date.month}/${event.date.year} | Loc: ${event.location}',
-                            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
                           ),
                           const SizedBox(height: 8),
                           Text(event.description),
@@ -122,16 +136,17 @@ class EventsScreen extends ConsumerWidget {
                                 child: const Text('RSVP YES'),
                               ),
                             ],
-                          )
+                          ),
                         ],
                       ),
-                    )
+                    ),
                   ],
                 ),
               );
             },
-          ),
-        ),
-      );
-    }
+          );
+        },
+      ),
+    );
+  }
 }

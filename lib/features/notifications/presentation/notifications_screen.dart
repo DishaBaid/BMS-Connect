@@ -13,7 +13,9 @@ class NotificationsScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     if (user == null) {
-      return const Scaffold(body: Center(child: Text('User profile loading...')));
+      return const Scaffold(
+        body: Center(child: Text('User profile loading...')),
+      );
     }
 
     return Scaffold(
@@ -24,7 +26,7 @@ class NotificationsScreen extends ConsumerWidget {
             icon: const Icon(Icons.mark_chat_read),
             tooltip: 'Mark all as read',
             onPressed: () => repo.markAllAsRead(user.uid),
-          )
+          ),
         ],
       ),
       body: StreamBuilder(
@@ -45,18 +47,34 @@ class NotificationsScreen extends ConsumerWidget {
             itemBuilder: (context, index) {
               final item = list[index];
               return Card(
-                color: item.isRead ? null : theme.colorScheme.primaryContainer.withOpacity(0.2),
-                margin: const EdgeInsets.bottom(12),
+                color: item.isRead
+                    ? null
+                    : theme.colorScheme.primaryContainer.withValues(alpha: 0.2),
+                margin: const EdgeInsets.only(bottom: 12),
                 child: ListTile(
                   leading: CircleAvatar(
                     backgroundColor: _getIconBgColor(item.type, theme),
-                    child: Icon(_getIcon(item.type), color: theme.colorScheme.primary),
+                    child: Icon(
+                      _getIcon(item.type),
+                      color: theme.colorScheme.primary,
+                    ),
                   ),
-                  title: Text(item.title, style: TextStyle(fontWeight: item.isRead ? FontWeight.normal : FontWeight.bold)),
+                  title: Text(
+                    item.title,
+                    style: TextStyle(
+                      fontWeight: item.isRead
+                          ? FontWeight.normal
+                          : FontWeight.bold,
+                    ),
+                  ),
                   subtitle: Text(item.message),
                   trailing: !item.isRead
                       ? IconButton(
-                          icon: const Icon(Icons.circle, size: 12, color: Colors.blue),
+                          icon: const Icon(
+                            Icons.circle,
+                            size: 12,
+                            color: Colors.blue,
+                          ),
                           onPressed: () => repo.markAsRead(item.id),
                         )
                       : null,

@@ -20,7 +20,9 @@ class DashboardScreen extends ConsumerWidget {
         actions: [
           // Dynamic Notification Badge
           StreamBuilder<int>(
-            stream: ref.watch(notificationsRepositoryProvider).getUnreadCount(authState.userModel?.uid ?? ''),
+            stream: ref
+                .watch(notificationsRepositoryProvider)
+                .getUnreadCount(authState.userModel?.uid ?? ''),
             builder: (context, snapshot) {
               final count = snapshot.data ?? 0;
               return Badge(
@@ -55,8 +57,14 @@ class DashboardScreen extends ConsumerWidget {
                       radius: 30,
                       backgroundColor: theme.colorScheme.primary,
                       child: Text(
-                        (authState.userModel?.name ?? 'U').substring(0, 1).toUpperCase(),
-                        style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
+                        (authState.userModel?.name ?? 'U')
+                            .substring(0, 1)
+                            .toUpperCase(),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 16),
@@ -75,7 +83,8 @@ class DashboardScreen extends ConsumerWidget {
                           Text(
                             'Dept: ${authState.userModel?.department ?? "N/A"} | Role: ${authState.userModel?.primaryRole.toUpperCase()}',
                             style: theme.textTheme.bodySmall?.copyWith(
-                              color: theme.colorScheme.onPrimaryContainer.withOpacity(0.8),
+                              color: theme.colorScheme.onPrimaryContainer
+                                  .withOpacity(0.8),
                             ),
                           ),
                         ],
@@ -88,7 +97,9 @@ class DashboardScreen extends ConsumerWidget {
             const SizedBox(height: 24),
             Text(
               'Quick Actions',
-              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 12),
             _buildGridActions(context, theme),
@@ -104,10 +115,26 @@ class DashboardScreen extends ConsumerWidget {
 
     if (role == 'student') {
       actions.addAll([
-        _ActionItem(Icons.calendar_month_outlined, 'Attendance', () => GoRouter.of(context).push('/view-attendance')),
-        _ActionItem(Icons.analytics_outlined, 'Academics', () => GoRouter.of(context).push('/academics')),
-        _ActionItem(Icons.article_outlined, 'Apply Leave', () => GoRouter.of(context).push('/leaves')),
-        _ActionItem(Icons.event_note, 'Events', () => GoRouter.of(context).push('/events')),
+        _ActionItem(
+          Icons.calendar_month_outlined,
+          'Attendance',
+          () => GoRouter.of(context).push('/view-attendance'),
+        ),
+        _ActionItem(
+          Icons.analytics_outlined,
+          'Academics',
+          () => GoRouter.of(context).push('/academics'),
+        ),
+        _ActionItem(
+          Icons.article_outlined,
+          'Apply Leave',
+          () => GoRouter.of(context).push('/leaves'),
+        ),
+        _ActionItem(
+          Icons.event_note,
+          'Events',
+          () => GoRouter.of(context).push('/events'),
+        ),
         _ActionItem(Icons.security_outlined, 'Request Role', () {
           showModalBottomSheet(
             context: context,
@@ -121,9 +148,21 @@ class DashboardScreen extends ConsumerWidget {
       ]);
     } else if (role == 'teacher') {
       actions.addAll([
-        _ActionItem(Icons.edit_calendar_rounded, 'Mark Attendance', () => GoRouter.of(context).push('/mark-attendance')),
-        _ActionItem(Icons.grade_rounded, 'Upload Marks', () => GoRouter.of(context).push('/upload-marks')),
-        _ActionItem(Icons.campaign_rounded, 'Circular Notices', () => GoRouter.of(context).push('/notices')),
+        _ActionItem(
+          Icons.edit_calendar_rounded,
+          'Mark Attendance',
+          () => GoRouter.of(context).push('/mark-attendance'),
+        ),
+        _ActionItem(
+          Icons.grade_rounded,
+          'Upload Marks',
+          () => GoRouter.of(context).push('/upload-marks'),
+        ),
+        _ActionItem(
+          Icons.campaign_rounded,
+          'Circular Notices',
+          () => GoRouter.of(context).push('/notices'),
+        ),
         _ActionItem(Icons.security_outlined, 'Request Role', () {
           showModalBottomSheet(
             context: context,
@@ -137,18 +176,46 @@ class DashboardScreen extends ConsumerWidget {
       ]);
     } else if (role == 'hod') {
       actions.addAll([
-        _ActionItem(Icons.bar_chart_rounded, 'Dept Attendance', () => GoRouter.of(context).push('/view-attendance')),
-        _ActionItem(Icons.verified_user_rounded, 'Role Approvals', () => GoRouter.of(context).push('/approvals')),
-        _ActionItem(Icons.task_alt_rounded, 'Leave Approvals', () => GoRouter.of(context).push('/leaves')),
-        _ActionItem(Icons.campaign_rounded, 'Publish Circular', () => GoRouter.of(context).push('/notices')),
+        _ActionItem(
+          Icons.bar_chart_rounded,
+          'Dept Attendance',
+          () => GoRouter.of(context).push('/view-attendance'),
+        ),
+        _ActionItem(
+          Icons.verified_user_rounded,
+          'Role Approvals',
+          () => GoRouter.of(context).push('/approvals'),
+        ),
+        _ActionItem(
+          Icons.task_alt_rounded,
+          'Leave Approvals',
+          () => GoRouter.of(context).push('/leaves'),
+        ),
+        _ActionItem(
+          Icons.campaign_rounded,
+          'Publish Circular',
+          () => GoRouter.of(context).push('/notices'),
+        ),
       ]);
     } else {
       // Admin
       actions.addAll([
-        _ActionItem(Icons.people_outline_rounded, 'User Approval Queue', () => GoRouter.of(context).push('/approvals')),
+        _ActionItem(
+          Icons.people_outline_rounded,
+          'User Approval Queue',
+          () => GoRouter.of(context).push('/approvals'),
+        ),
         _ActionItem(Icons.manage_accounts_rounded, 'Role Manager', () {}),
-        _ActionItem(Icons.admin_panel_settings_rounded, 'System Settings', () {}),
-        _ActionItem(Icons.analytics_rounded, 'Audit Logs', () => GoRouter.of(context).push('/analytics')),
+        _ActionItem(
+          Icons.admin_panel_settings_rounded,
+          'System Settings',
+          () {},
+        ),
+        _ActionItem(
+          Icons.analytics_rounded,
+          'Audit Logs',
+          () => GoRouter.of(context).push('/analytics'),
+        ),
       ]);
     }
 
@@ -179,7 +246,9 @@ class DashboardScreen extends ConsumerWidget {
                   Text(
                     item.title,
                     textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ],
               ),

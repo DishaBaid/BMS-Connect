@@ -13,7 +13,9 @@ class ViewAttendanceScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     if (user == null) {
-      return const Scaffold(body: Center(child: Text('User details not loaded.')));
+      return const Scaffold(
+        body: Center(child: Text('User details not loaded.')),
+      );
     }
 
     return Scaffold(
@@ -32,7 +34,7 @@ class ViewAttendanceScreen extends ConsumerWidget {
               final presents = presentSnapshot.data ?? [];
               final absents = absentSnapshot.data ?? [];
               final totalClasses = presents.length + absents.length;
-              
+
               final percentage = totalClasses == 0
                   ? 100.0
                   : (presents.length / totalClasses) * 100;
@@ -51,11 +53,18 @@ class ViewAttendanceScreen extends ConsumerWidget {
                         decoration: BoxDecoration(
                           color: theme.colorScheme.errorContainer,
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: theme.colorScheme.error, width: 1.5),
+                          border: Border.all(
+                            color: theme.colorScheme.error,
+                            width: 1.5,
+                          ),
                         ),
                         child: Row(
                           children: [
-                            Icon(Icons.warning_amber_rounded, color: theme.colorScheme.onErrorContainer, size: 28),
+                            Icon(
+                              Icons.warning_amber_rounded,
+                              color: theme.colorScheme.onErrorContainer,
+                              size: 28,
+                            ),
                             const SizedBox(width: 12),
                             Expanded(
                               child: Column(
@@ -72,11 +81,15 @@ class ViewAttendanceScreen extends ConsumerWidget {
                                   const SizedBox(height: 4),
                                   Text(
                                     'Current average: ${percentage.toStringAsFixed(1)}%. Please maintain attendance to qualify for examinations.',
-                                    style: TextStyle(color: theme.colorScheme.onErrorContainer.withOpacity(0.9), fontSize: 12),
+                                    style: TextStyle(
+                                      color: theme.colorScheme.onErrorContainer
+                                          .withOpacity(0.9),
+                                      fontSize: 12,
+                                    ),
                                   ),
                                 ],
                               ),
-                            )
+                            ),
                           ],
                         ),
                       ),
@@ -91,7 +104,9 @@ class ViewAttendanceScreen extends ConsumerWidget {
                           children: [
                             Text(
                               'Overall Attendance',
-                              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                             const SizedBox(height: 16),
                             Stack(
@@ -103,16 +118,23 @@ class ViewAttendanceScreen extends ConsumerWidget {
                                   child: CircularProgressIndicator(
                                     value: percentage / 100,
                                     strokeWidth: 10,
-                                    backgroundColor: theme.colorScheme.surfaceContainerHighest,
-                                    color: belowThreshold ? theme.colorScheme.error : theme.colorScheme.primary,
+                                    backgroundColor: theme
+                                        .colorScheme
+                                        .surfaceContainerHighest,
+                                    color: belowThreshold
+                                        ? theme.colorScheme.error
+                                        : theme.colorScheme.primary,
                                   ),
                                 ),
                                 Text(
                                   '${percentage.toStringAsFixed(0)}%',
-                                  style: theme.textTheme.headlineMedium?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: belowThreshold ? theme.colorScheme.error : theme.colorScheme.primary,
-                                  ),
+                                  style: theme.textTheme.headlineMedium
+                                      ?.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                        color: belowThreshold
+                                            ? theme.colorScheme.error
+                                            : theme.colorScheme.primary,
+                                      ),
                                 ),
                               ],
                             ),
@@ -120,11 +142,23 @@ class ViewAttendanceScreen extends ConsumerWidget {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                               children: [
-                                _buildStatDetail(context, 'Present', presents.length.toString()),
-                                _buildStatDetail(context, 'Absent', absents.length.toString()),
-                                _buildStatDetail(context, 'Total Classes', totalClasses.toString()),
+                                _buildStatDetail(
+                                  context,
+                                  'Present',
+                                  presents.length.toString(),
+                                ),
+                                _buildStatDetail(
+                                  context,
+                                  'Absent',
+                                  absents.length.toString(),
+                                ),
+                                _buildStatDetail(
+                                  context,
+                                  'Total Classes',
+                                  totalClasses.toString(),
+                                ),
                               ],
-                            )
+                            ),
                           ],
                         ),
                       ),
@@ -132,7 +166,9 @@ class ViewAttendanceScreen extends ConsumerWidget {
                     const SizedBox(height: 24),
                     Text(
                       'Subject-wise Details',
-                      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     const SizedBox(height: 12),
                     _buildSubjectBreakdowns(presents, absents, theme),
@@ -150,26 +186,47 @@ class ViewAttendanceScreen extends ConsumerWidget {
     final theme = Theme.of(context);
     return Column(
       children: [
-        Text(value, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+        Text(
+          value,
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         const SizedBox(height: 4),
-        Text(label, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+        Text(
+          label,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
       ],
     );
   }
 
-  Widget _buildSubjectBreakdowns(dynamic presents, dynamic absents, ThemeData theme) {
-    final subjects = ['Data Structures', 'Operating Systems', 'DBMS', 'Computer Networks'];
-    
+  Widget _buildSubjectBreakdowns(
+    dynamic presents,
+    dynamic absents,
+    ThemeData theme,
+  ) {
+    final subjects = [
+      'Data Structures',
+      'Operating Systems',
+      'DBMS',
+      'Computer Networks',
+    ];
+
     return Column(
       children: subjects.map((sub) {
         final subPresents = presents.where((e) => e.subject == sub).length;
         final subAbsents = absents.where((e) => e.subject == sub).length;
         final subTotal = subPresents + subAbsents;
-        final subPercentage = subTotal == 0 ? 100.0 : (subPresents / subTotal) * 100;
+        final subPercentage = subTotal == 0
+            ? 100.0
+            : (subPresents / subTotal) * 100;
         final isSubLow = subPercentage < 85.0;
 
         return Card(
-          margin: const EdgeInsets.bottom(12),
+          margin: const EdgeInsets.only(bottom: 12),
           child: Padding(
             padding: const EdgeInsets.all(16.0),
             child: Row(
@@ -179,9 +236,18 @@ class ViewAttendanceScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(sub, style: const TextStyle(fontWeight: FontWeight.bold)),
+                      Text(
+                        sub,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
                       const SizedBox(height: 4),
-                      Text('Attended: $subPresents / $subTotal classes', style: TextStyle(color: theme.colorScheme.onSurfaceVariant, fontSize: 12)),
+                      Text(
+                        'Attended: $subPresents / $subTotal classes',
+                        style: TextStyle(
+                          color: theme.colorScheme.onSurfaceVariant,
+                          fontSize: 12,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -190,7 +256,9 @@ class ViewAttendanceScreen extends ConsumerWidget {
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
-                    color: isSubLow ? theme.colorScheme.error : theme.colorScheme.primary,
+                    color: isSubLow
+                        ? theme.colorScheme.error
+                        : theme.colorScheme.primary,
                   ),
                 ),
               ],

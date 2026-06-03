@@ -3,36 +3,48 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/auth_repository.dart';
 import '../domain/user_model.dart';
 
-enum AuthStatus { authenticated, unauthenticated, pendingApproval, loading, error }
+enum AuthStatus {
+  authenticated,
+  unauthenticated,
+  pendingApproval,
+  loading,
+  error,
+}
 
 class AuthState {
   final AuthStatus status;
   final UserModel? userModel;
   final String? errorMessage;
 
-  AuthState({
-    required this.status,
-    this.userModel,
-    this.errorMessage,
-  });
+  AuthState({required this.status, this.userModel, this.errorMessage});
 
   factory AuthState.loading() => AuthState(status: AuthStatus.loading);
-  factory AuthState.unauthenticated() => AuthState(status: AuthStatus.unauthenticated);
-  factory AuthState.authenticated(UserModel user) => AuthState(status: AuthStatus.authenticated, userModel: user);
-  factory AuthState.pendingApproval(UserModel user) => AuthState(status: AuthStatus.pendingApproval, userModel: user);
-  factory AuthState.error(String message) => AuthState(status: AuthStatus.error, errorMessage: message);
+  factory AuthState.unauthenticated() =>
+      AuthState(status: AuthStatus.unauthenticated);
+  factory AuthState.authenticated(UserModel user) =>
+      AuthState(status: AuthStatus.authenticated, userModel: user);
+  factory AuthState.pendingApproval(UserModel user) =>
+      AuthState(status: AuthStatus.pendingApproval, userModel: user);
+  factory AuthState.error(String message) =>
+      AuthState(status: AuthStatus.error, errorMessage: message);
 }
 
-final authStateProvider = StateNotifierProvider<AuthStateNotifier, AuthState>((ref) {
-  return AuthStateNotifier(ref.read(authRepositoryProvider));
+final authStateProvider = NotifierProvider<AuthStateNotifier, AuthState>(() {
+  return AuthStateNotifier();
 });
 
-class AuthStateNotifier extends StateNotifier<AuthState> {
-  final AuthRepository _repository;
+class AuthStateNotifier extends Notifier<AuthState> {
+  late final AuthRepository _repository;
   StreamSubscription? _subscription;
 
-  AuthStateNotifier(this._repository) : super(AuthState.loading()) {
+  @override
+  AuthState build() {
+    _repository = ref.read(authRepositoryProvider);
     _init();
+    ref.onDispose(() {
+      _subscription?.cancel();
+    });
+    return AuthState.loading();
   }
 
   void _init() {
@@ -101,11 +113,5 @@ class AuthStateNotifier extends StateNotifier<AuthState> {
   Future<void> logout() async {
     await _repository.signOut();
     state = AuthState.unauthenticated();
-  }
-
-  @override
-  void dispose() {
-    _subscription?.cancel();
-    super.dispose();
   }
 }

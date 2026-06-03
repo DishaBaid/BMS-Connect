@@ -14,7 +14,9 @@ class AcademicsScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     if (user == null) {
-      return const Scaffold(body: Center(child: Text('User profile loading...')));
+      return const Scaffold(
+        body: Center(child: Text('User profile loading...')),
+      );
     }
 
     return Scaffold(
@@ -30,9 +32,12 @@ class AcademicsScreen extends ConsumerWidget {
                 return const Center(child: CircularProgressIndicator());
               }
 
-              final summaryData = summarySnapshot.data?.data() as Map<String, dynamic>?;
+              final summaryData =
+                  summarySnapshot.data?.data() as Map<String, dynamic>?;
               final cgpa = (summaryData?['cgpa'] ?? 0.0) as double;
-              final gpaMap = Map<String, dynamic>.from(summaryData?['gpa'] ?? {});
+              final gpaMap = Map<String, dynamic>.from(
+                summaryData?['gpa'] ?? {},
+              );
 
               final subjects = marksSnapshot.data ?? [];
 
@@ -49,21 +54,24 @@ class AcademicsScreen extends ConsumerWidget {
                           children: [
                             Text(
                               'Cumulative GPA (CGPA)',
-                              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                             const SizedBox(height: 16),
                             LinearProgressIndicator(
                               value: cgpa / 10.0,
                               minHeight: 12,
                               borderRadius: BorderRadius.circular(6),
-                              backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                              backgroundColor:
+                                  theme.colorScheme.surfaceContainerHighest,
                               color: theme.colorScheme.primary,
                             ),
                             const SizedBox(height: 12),
                             Text(
                               '${cgpa.toStringAsFixed(2)} / 10.00',
                               style: theme.textTheme.headlineMedium?.copyWith(
-                                fontWeight: FontWeight.extrabold,
+                                fontWeight: FontWeight.w800,
                                 color: theme.colorScheme.primary,
                               ),
                             ),
@@ -72,7 +80,12 @@ class AcademicsScreen extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    Text('Semester Summary', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                    Text(
+                      'Semester Summary',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     const SizedBox(height: 12),
                     SizedBox(
                       height: 80,
@@ -88,9 +101,18 @@ class AcademicsScreen extends ConsumerWidget {
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Text('Sem ${entry.key}', style: const TextStyle(fontSize: 12)),
+                                    Text(
+                                      'Sem ${entry.key}',
+                                      style: const TextStyle(fontSize: 12),
+                                    ),
                                     const SizedBox(height: 4),
-                                    Text('${entry.value}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                                    Text(
+                                      '${entry.value}',
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 16,
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
@@ -100,40 +122,68 @@ class AcademicsScreen extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    Text('Subject Grades & CIE/SEE Marks', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                    Text(
+                      'Subject Grades & CIE/SEE Marks',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     const SizedBox(height: 12),
                     if (subjects.isEmpty)
-                      const Center(child: Padding(
-                        padding: EdgeInsets.symmetric(vertical: 24.0),
-                        child: Text('No academic records available yet.'),
-                      ))
+                      const Center(
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(vertical: 24.0),
+                          child: Text('No academic records available yet.'),
+                        ),
+                      )
                     else
                       Column(
                         children: subjects.map((sub) {
                           return Card(
-                            margin: const EdgeInsets.bottom(12),
+                            margin: const EdgeInsets.only(bottom: 12),
                             child: ExpansionTile(
-                              title: Text(sub.subjectName, style: const TextStyle(fontWeight: FontWeight.bold)),
-                              subtitle: Text('Total Marks: ${sub.totalMarks.toStringAsFixed(1)} | Grade: ${sub.grade}'),
+                              title: Text(
+                                sub.subjectName,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              subtitle: Text(
+                                'Total Marks: ${sub.totalMarks.toStringAsFixed(1)} | Grade: ${sub.grade}',
+                              ),
                               trailing: CircleAvatar(
                                 radius: 18,
-                                backgroundColor: theme.colorScheme.primaryContainer,
-                                child: Text(sub.grade, style: TextStyle(color: theme.colorScheme.onPrimaryContainer, fontWeight: FontWeight.bold)),
+                                backgroundColor:
+                                    theme.colorScheme.primaryContainer,
+                                child: Text(
+                                  sub.grade,
+                                  style: TextStyle(
+                                    color: theme.colorScheme.onPrimaryContainer,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
                               ),
                               children: [
                                 Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16.0,
+                                    vertical: 12.0,
+                                  ),
                                   child: Column(
                                     children: [
                                       _buildMarkRow('CIE 1', sub.cie1, 50),
                                       _buildMarkRow('CIE 2', sub.cie2, 50),
                                       _buildMarkRow('CIE 3', sub.cie3, 50),
-                                      _buildMarkRow('Assignment', sub.assignment, 10),
+                                      _buildMarkRow(
+                                        'Assignment',
+                                        sub.assignment,
+                                        10,
+                                      ),
                                       _buildMarkRow('Lab Marks', sub.lab, 20),
                                       _buildMarkRow('SEE Marks', sub.see, 100),
                                     ],
                                   ),
-                                )
+                                ),
                               ],
                             ),
                           );
@@ -156,7 +206,10 @@ class AcademicsScreen extends ConsumerWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(name),
-          Text('${value.toStringAsFixed(1)} / ${max.toStringAsFixed(0)}', style: const TextStyle(fontWeight: FontWeight.bold)),
+          Text(
+            '${value.toStringAsFixed(1)} / ${max.toStringAsFixed(0)}',
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
         ],
       ),
     );

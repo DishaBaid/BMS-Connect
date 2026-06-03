@@ -8,7 +8,8 @@ class MarkAttendanceScreen extends ConsumerStatefulWidget {
   const MarkAttendanceScreen({super.key});
 
   @override
-  ConsumerState<MarkAttendanceScreen> createState() => _MarkAttendanceScreenState();
+  ConsumerState<MarkAttendanceScreen> createState() =>
+      _MarkAttendanceScreenState();
 }
 
 class _MarkAttendanceScreenState extends ConsumerState<MarkAttendanceScreen> {
@@ -18,7 +19,12 @@ class _MarkAttendanceScreenState extends ConsumerState<MarkAttendanceScreen> {
   String _selectedSubject = 'Data Structures';
 
   final List<String> _depts = ['CSE', 'ISE', 'ECE', 'MECH'];
-  final List<String> _subjects = ['Data Structures', 'Operating Systems', 'DBMS', 'Computer Networks'];
+  final List<String> _subjects = [
+    'Data Structures',
+    'Operating Systems',
+    'DBMS',
+    'Computer Networks',
+  ];
 
   List<UserModel> _students = [];
   final Set<String> _presentStudentIds = {};
@@ -29,7 +35,9 @@ class _MarkAttendanceScreenState extends ConsumerState<MarkAttendanceScreen> {
   void _loadStudents() async {
     setState(() => _isLoading = true);
     try {
-      final students = await ref.read(attendanceRepositoryProvider).getStudentsByClass(
+      final students = await ref
+          .read(attendanceRepositoryProvider)
+          .getStudentsByClass(
             department: _selectedDept,
             semester: _selectedSem,
             section: _selectedSection,
@@ -60,7 +68,9 @@ class _MarkAttendanceScreenState extends ConsumerState<MarkAttendanceScreen> {
           .where((uid) => !_presentStudentIds.contains(uid))
           .toList();
 
-      await ref.read(attendanceRepositoryProvider).submitAttendance(
+      await ref
+          .read(attendanceRepositoryProvider)
+          .submitAttendance(
             department: _selectedDept,
             semester: _selectedSem,
             section: _selectedSection,
@@ -72,7 +82,9 @@ class _MarkAttendanceScreenState extends ConsumerState<MarkAttendanceScreen> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Attendance successfully submitted and recorded.')),
+          const SnackBar(
+            content: Text('Attendance successfully submitted and recorded.'),
+          ),
         );
         Navigator.pop(context);
       }
@@ -83,7 +95,9 @@ class _MarkAttendanceScreenState extends ConsumerState<MarkAttendanceScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final filteredStudents = _students.where((s) => s.name.toLowerCase().contains(_searchQuery.toLowerCase())).toList();
+    final filteredStudents = _students
+        .where((s) => s.name.toLowerCase().contains(_searchQuery.toLowerCase()))
+        .toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -106,7 +120,7 @@ class _MarkAttendanceScreenState extends ConsumerState<MarkAttendanceScreen> {
                 _searchQuery = '';
               });
             },
-          )
+          ),
         ],
       ),
       body: Column(
@@ -124,7 +138,11 @@ class _MarkAttendanceScreenState extends ConsumerState<MarkAttendanceScreen> {
                       child: DropdownButtonFormField<String>(
                         value: _selectedDept,
                         decoration: const InputDecoration(labelText: 'Dept'),
-                        items: _depts.map((d) => DropdownMenuItem(value: d, child: Text(d))).toList(),
+                        items: _depts
+                            .map(
+                              (d) => DropdownMenuItem(value: d, child: Text(d)),
+                            )
+                            .toList(),
                         onChanged: (val) {
                           if (val != null) setState(() => _selectedDept = val);
                         },
@@ -136,7 +154,12 @@ class _MarkAttendanceScreenState extends ConsumerState<MarkAttendanceScreen> {
                         value: _selectedSem,
                         decoration: const InputDecoration(labelText: 'Sem'),
                         items: List.generate(8, (i) => i + 1)
-                            .map((s) => DropdownMenuItem(value: s, child: Text('Sem $s')))
+                            .map(
+                              (s) => DropdownMenuItem(
+                                value: s,
+                                child: Text('Sem $s'),
+                              ),
+                            )
                             .toList(),
                         onChanged: (val) {
                           if (val != null) setState(() => _selectedSem = val);
@@ -153,10 +176,13 @@ class _MarkAttendanceScreenState extends ConsumerState<MarkAttendanceScreen> {
                         value: _selectedSection,
                         decoration: const InputDecoration(labelText: 'Section'),
                         items: ['$_selectedDept-A', '$_selectedDept-B']
-                            .map((s) => DropdownMenuItem(value: s, child: Text(s)))
+                            .map(
+                              (s) => DropdownMenuItem(value: s, child: Text(s)),
+                            )
                             .toList(),
                         onChanged: (val) {
-                          if (val != null) setState(() => _selectedSection = val);
+                          if (val != null)
+                            setState(() => _selectedSection = val);
                         },
                       ),
                     ),
@@ -165,9 +191,14 @@ class _MarkAttendanceScreenState extends ConsumerState<MarkAttendanceScreen> {
                       child: DropdownButtonFormField<String>(
                         value: _selectedSubject,
                         decoration: const InputDecoration(labelText: 'Subject'),
-                        items: _subjects.map((s) => DropdownMenuItem(value: s, child: Text(s))).toList(),
+                        items: _subjects
+                            .map(
+                              (s) => DropdownMenuItem(value: s, child: Text(s)),
+                            )
+                            .toList(),
                         onChanged: (val) {
-                          if (val != null) setState(() => _selectedSubject = val);
+                          if (val != null)
+                            setState(() => _selectedSubject = val);
                         },
                       ),
                     ),
@@ -188,7 +219,7 @@ class _MarkAttendanceScreenState extends ConsumerState<MarkAttendanceScreen> {
                       child: const Text('Mark All Present'),
                     ),
                   ],
-                )
+                ),
               ],
             ),
           ),
@@ -197,28 +228,32 @@ class _MarkAttendanceScreenState extends ConsumerState<MarkAttendanceScreen> {
             child: _isLoading
                 ? const Center(child: CircularProgressIndicator())
                 : _students.isEmpty
-                    ? const Center(child: Text('Please load a class list first.'))
-                    : ListView.builder(
-                        itemCount: filteredStudents.length,
-                        itemBuilder: (context, index) {
-                          final student = filteredStudents[index];
-                          final isPresent = _presentStudentIds.contains(student.uid);
-                          return CheckboxListTile(
-                            title: Text(student.name),
-                            subtitle: Text('USN: BMSCE-CSE-${student.uid.substring(0, 4).toUpperCase()}'),
-                            value: isPresent,
-                            onChanged: (val) {
-                              setState(() {
-                                if (val == true) {
-                                  _presentStudentIds.add(student.uid);
-                                } else {
-                                  _presentStudentIds.remove(student.uid);
-                                }
-                              });
-                            },
-                          );
+                ? const Center(child: Text('Please load a class list first.'))
+                : ListView.builder(
+                    itemCount: filteredStudents.length,
+                    itemBuilder: (context, index) {
+                      final student = filteredStudents[index];
+                      final isPresent = _presentStudentIds.contains(
+                        student.uid,
+                      );
+                      return CheckboxListTile(
+                        title: Text(student.name),
+                        subtitle: Text(
+                          'USN: BMSCE-CSE-${student.uid.substring(0, 4).toUpperCase()}',
+                        ),
+                        value: isPresent,
+                        onChanged: (val) {
+                          setState(() {
+                            if (val == true) {
+                              _presentStudentIds.add(student.uid);
+                            } else {
+                              _presentStudentIds.remove(student.uid);
+                            }
+                          });
                         },
-                      ),
+                      );
+                    },
+                  ),
           ),
           if (_students.isNotEmpty)
             Padding(
@@ -230,7 +265,10 @@ class _MarkAttendanceScreenState extends ConsumerState<MarkAttendanceScreen> {
                   foregroundColor: theme.colorScheme.onPrimary,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
-                child: const Text('Submit Attendance Record', style: TextStyle(fontWeight: FontWeight.bold)),
+                child: const Text(
+                  'Submit Attendance Record',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
               ),
             ),
         ],

@@ -30,7 +30,9 @@ class AttendanceRecord {
       semester: map['semester'] ?? 1,
       section: map['section'] ?? '',
       subject: map['subject'] ?? '',
-      date: map['date'] != null ? (map['date'] as Timestamp).toDate() : DateTime.now(),
+      date: map['date'] != null
+          ? (map['date'] as Timestamp).toDate()
+          : DateTime.now(),
       markedBy: map['markedBy'] ?? '',
       presentStudents: List<String>.from(map['presentStudents'] ?? []),
       absentStudents: List<String>.from(map['absentStudents'] ?? []),

@@ -58,7 +58,9 @@ class _ApplyLeaveScreenState extends ConsumerState<ApplyLeaveScreen> {
       setState(() => _isLoading = true);
       try {
         final user = ref.read(authStateProvider).userModel!;
-        await ref.read(leaveRepositoryProvider).applyLeave(
+        await ref
+            .read(leaveRepositoryProvider)
+            .applyLeave(
               studentId: user.uid,
               studentName: user.name,
               department: user.department,
@@ -68,7 +70,9 @@ class _ApplyLeaveScreenState extends ConsumerState<ApplyLeaveScreen> {
             );
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Leave application submitted successfully.')),
+            const SnackBar(
+              content: Text('Leave application submitted successfully.'),
+            ),
           );
           Navigator.pop(context);
         }
@@ -98,14 +102,18 @@ class _ApplyLeaveScreenState extends ConsumerState<ApplyLeaveScreen> {
                       ListTile(
                         leading: const Icon(Icons.date_range),
                         title: const Text('Start Date'),
-                        subtitle: Text('${_startDate.day}/${_startDate.month}/${_startDate.year}'),
+                        subtitle: Text(
+                          '${_startDate.day}/${_startDate.month}/${_startDate.year}',
+                        ),
                         onTap: _selectStartDate,
                       ),
                       const Divider(),
                       ListTile(
                         leading: const Icon(Icons.date_range),
                         title: const Text('End Date'),
-                        subtitle: Text('${_endDate.day}/${_endDate.month}/${_endDate.year}'),
+                        subtitle: Text(
+                          '${_endDate.day}/${_endDate.month}/${_endDate.year}',
+                        ),
                         onTap: _selectEndDate,
                       ),
                     ],
@@ -120,8 +128,9 @@ class _ApplyLeaveScreenState extends ConsumerState<ApplyLeaveScreen> {
                   prefixIcon: Icon(Icons.edit_note),
                 ),
                 maxLines: 4,
-                validator: (value) =>
-                    value == null || value.isEmpty ? 'Please enter a valid reason' : null,
+                validator: (value) => value == null || value.isEmpty
+                    ? 'Please enter a valid reason'
+                    : null,
               ),
               const SizedBox(height: 32),
               ElevatedButton(
@@ -133,7 +142,10 @@ class _ApplyLeaveScreenState extends ConsumerState<ApplyLeaveScreen> {
                 ),
                 child: _isLoading
                     ? const CircularProgressIndicator(color: Colors.white)
-                    : const Text('Submit Application', style: TextStyle(fontWeight: FontWeight.bold)),
+                    : const Text(
+                        'Submit Application',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
               ),
             ],
           ),

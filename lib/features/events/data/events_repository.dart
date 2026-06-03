@@ -12,7 +12,8 @@ class EventsRepository {
 
   EventsRepository(this._firestore);
 
-  DocumentReference get _collegeRef => _firestore.collection('colleges').doc('bmsce');
+  DocumentReference get _collegeRef =>
+      _firestore.collection('colleges').doc('bmsce');
 
   // Stream active events
   Stream<List<EventModel>> getEvents() {
@@ -20,9 +21,11 @@ class EventsRepository {
         .collection('events')
         .orderBy('date', descending: false)
         .snapshots()
-        .map((snapshot) => snapshot.docs
-            .map((doc) => EventModel.fromMap(doc.data(), doc.id))
-            .toList());
+        .map(
+          (snapshot) => snapshot.docs
+              .map((doc) => EventModel.fromMap(doc.data(), doc.id))
+              .toList(),
+        );
   }
 
   // Submit RSVP toggle
@@ -32,7 +35,7 @@ class EventsRepository {
     required String status, // 'yes', 'maybe', 'no'
   }) async {
     final batch = _firestore.batch();
-    
+
     final rsvpRef = _collegeRef
         .collection('events')
         .doc(eventId)
@@ -47,9 +50,7 @@ class EventsRepository {
 
     // Increment overall event counter
     final eventRef = _collegeRef.collection('events').doc(eventId);
-    batch.update(eventRef, {
-      'rsvpCount': FieldValue.increment(1),
-    });
+    batch.update(eventRef, {'rsvpCount': FieldValue.increment(1)});
 
     await batch.commit();
   }

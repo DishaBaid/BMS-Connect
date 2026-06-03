@@ -3,8 +3,12 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../domain/user_model.dart';
 
-final firebaseAuthProvider = Provider<FirebaseAuth>((ref) => FirebaseAuth.instance);
-final firestoreProvider = Provider<FirebaseFirestore>((ref) => FirebaseFirestore.instance);
+final firebaseAuthProvider = Provider<FirebaseAuth>(
+  (ref) => FirebaseAuth.instance,
+);
+final firestoreProvider = Provider<FirebaseFirestore>(
+  (ref) => FirebaseFirestore.instance,
+);
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   return AuthRepository(
@@ -23,7 +27,8 @@ class AuthRepository {
 
   User? get currentUser => _auth.currentUser;
 
-  DocumentReference get _collegeRef => _firestore.collection('colleges').doc('bmsce');
+  DocumentReference get _collegeRef =>
+      _firestore.collection('colleges').doc('bmsce');
 
   Future<UserModel?> getUserData(String uid) async {
     try {
@@ -49,7 +54,7 @@ class AuthRepository {
       password: password,
     );
     final user = credential.user!;
-    
+
     final newUser = UserModel(
       uid: user.uid,
       name: name,
@@ -68,7 +73,10 @@ class AuthRepository {
     return newUser;
   }
 
-  Future<void> signInWithEmail({required String email, required String password}) async {
+  Future<void> signInWithEmail({
+    required String email,
+    required String password,
+  }) async {
     await _auth.signInWithEmailAndPassword(email: email, password: password);
   }
 

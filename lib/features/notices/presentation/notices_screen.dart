@@ -13,7 +13,9 @@ class NoticesScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     if (user == null) {
-      return const Scaffold(body: Center(child: Text('User profile loading...')));
+      return const Scaffold(
+        body: Center(child: Text('User profile loading...')),
+      );
     }
 
     return Scaffold(
@@ -39,7 +41,7 @@ class NoticesScreen extends ConsumerWidget {
               final isUrgent = notice.category == 'urgent';
 
               return Card(
-                margin: const EdgeInsets.bottom(12),
+                margin: const EdgeInsets.only(bottom: 12),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
                   side: BorderSide(
@@ -52,7 +54,9 @@ class NoticesScreen extends ConsumerWidget {
                 child: ExpansionTile(
                   leading: Icon(
                     isUrgent ? Icons.error_outline : Icons.info_outline,
-                    color: isUrgent ? theme.colorScheme.error : theme.colorScheme.primary,
+                    color: isUrgent
+                        ? theme.colorScheme.error
+                        : theme.colorScheme.primary,
                   ),
                   title: Row(
                     children: [
@@ -94,12 +98,20 @@ class NoticesScreen extends ConsumerWidget {
                           Text(notice.content),
                           if (notice.attachments.isNotEmpty) ...[
                             const SizedBox(height: 12),
-                            const Text('Attachments:', style: TextStyle(fontWeight: FontWeight.bold)),
+                            const Text(
+                              'Attachments:',
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
                             const SizedBox(height: 4),
-                            ...notice.attachments.map((url) => Text(
-                                  url,
-                                  style: TextStyle(color: theme.colorScheme.primary, decoration: TextDecoration.underline),
-                                )),
+                            ...notice.attachments.map(
+                              (url) => Text(
+                                url,
+                                style: TextStyle(
+                                  color: theme.colorScheme.primary,
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ),
                           ],
                         ],
                       ),

@@ -30,7 +30,12 @@ class _UploadMarksScreenState extends ConsumerState<UploadMarksScreen> {
   final _seeController = TextEditingController(text: '0');
 
   final List<String> _depts = ['CSE', 'ISE', 'ECE', 'MECH'];
-  final List<String> _subjects = ['Data Structures', 'Operating Systems', 'DBMS', 'Computer Networks'];
+  final List<String> _subjects = [
+    'Data Structures',
+    'Operating Systems',
+    'DBMS',
+    'Computer Networks',
+  ];
 
   @override
   void dispose() {
@@ -46,7 +51,9 @@ class _UploadMarksScreenState extends ConsumerState<UploadMarksScreen> {
   void _loadStudents() async {
     setState(() => _isLoading = true);
     try {
-      final students = await ref.read(attendanceRepositoryProvider).getStudentsByClass(
+      final students = await ref
+          .read(attendanceRepositoryProvider)
+          .getStudentsByClass(
             department: _selectedDept,
             semester: _selectedSem,
             section: _selectedSection,
@@ -63,7 +70,9 @@ class _UploadMarksScreenState extends ConsumerState<UploadMarksScreen> {
     if (_formKey.currentState!.validate() && _selectedStudent != null) {
       setState(() => _isLoading = true);
       try {
-        await ref.read(academicsRepositoryProvider).uploadMarks(
+        await ref
+            .read(academicsRepositoryProvider)
+            .uploadMarks(
               studentId: _selectedStudent!.uid,
               studentName: _selectedStudent!.name,
               subjectName: _selectedSubject,
@@ -109,10 +118,20 @@ class _UploadMarksScreenState extends ConsumerState<UploadMarksScreen> {
                           Expanded(
                             child: DropdownButtonFormField<String>(
                               value: _selectedDept,
-                              decoration: const InputDecoration(labelText: 'Dept'),
-                              items: _depts.map((d) => DropdownMenuItem(value: d, child: Text(d))).toList(),
+                              decoration: const InputDecoration(
+                                labelText: 'Dept',
+                              ),
+                              items: _depts
+                                  .map(
+                                    (d) => DropdownMenuItem(
+                                      value: d,
+                                      child: Text(d),
+                                    ),
+                                  )
+                                  .toList(),
                               onChanged: (val) {
-                                if (val != null) setState(() => _selectedDept = val);
+                                if (val != null)
+                                  setState(() => _selectedDept = val);
                               },
                             ),
                           ),
@@ -120,12 +139,20 @@ class _UploadMarksScreenState extends ConsumerState<UploadMarksScreen> {
                           Expanded(
                             child: DropdownButtonFormField<int>(
                               value: _selectedSem,
-                              decoration: const InputDecoration(labelText: 'Sem'),
+                              decoration: const InputDecoration(
+                                labelText: 'Sem',
+                              ),
                               items: List.generate(8, (i) => i + 1)
-                                  .map((s) => DropdownMenuItem(value: s, child: Text('Sem $s')))
+                                  .map(
+                                    (s) => DropdownMenuItem(
+                                      value: s,
+                                      child: Text('Sem $s'),
+                                    ),
+                                  )
                                   .toList(),
                               onChanged: (val) {
-                                if (val != null) setState(() => _selectedSem = val);
+                                if (val != null)
+                                  setState(() => _selectedSem = val);
                               },
                             ),
                           ),
@@ -137,12 +164,20 @@ class _UploadMarksScreenState extends ConsumerState<UploadMarksScreen> {
                           Expanded(
                             child: DropdownButtonFormField<String>(
                               value: _selectedSection,
-                              decoration: const InputDecoration(labelText: 'Section'),
+                              decoration: const InputDecoration(
+                                labelText: 'Section',
+                              ),
                               items: ['$_selectedDept-A', '$_selectedDept-B']
-                                  .map((s) => DropdownMenuItem(value: s, child: Text(s)))
+                                  .map(
+                                    (s) => DropdownMenuItem(
+                                      value: s,
+                                      child: Text(s),
+                                    ),
+                                  )
                                   .toList(),
                               onChanged: (val) {
-                                if (val != null) setState(() => _selectedSection = val);
+                                if (val != null)
+                                  setState(() => _selectedSection = val);
                               },
                             ),
                           ),
@@ -150,10 +185,20 @@ class _UploadMarksScreenState extends ConsumerState<UploadMarksScreen> {
                           Expanded(
                             child: DropdownButtonFormField<String>(
                               value: _selectedSubject,
-                              decoration: const InputDecoration(labelText: 'Subject'),
-                              items: _subjects.map((s) => DropdownMenuItem(value: s, child: Text(s))).toList(),
+                              decoration: const InputDecoration(
+                                labelText: 'Subject',
+                              ),
+                              items: _subjects
+                                  .map(
+                                    (s) => DropdownMenuItem(
+                                      value: s,
+                                      child: Text(s),
+                                    ),
+                                  )
+                                  .toList(),
                               onChanged: (val) {
-                                if (val != null) setState(() => _selectedSubject = val);
+                                if (val != null)
+                                  setState(() => _selectedSubject = val);
                               },
                             ),
                           ),
@@ -172,9 +217,13 @@ class _UploadMarksScreenState extends ConsumerState<UploadMarksScreen> {
               if (_students.isNotEmpty) ...[
                 DropdownButtonFormField<UserModel>(
                   value: _selectedStudent,
-                  decoration: const InputDecoration(labelText: 'Select Student'),
+                  decoration: const InputDecoration(
+                    labelText: 'Select Student',
+                  ),
                   items: _students
-                      .map((s) => DropdownMenuItem(value: s, child: Text(s.name)))
+                      .map(
+                        (s) => DropdownMenuItem(value: s, child: Text(s.name)),
+                      )
                       .toList(),
                   onChanged: (val) {
                     if (val != null) setState(() => _selectedStudent = val);
@@ -186,7 +235,9 @@ class _UploadMarksScreenState extends ConsumerState<UploadMarksScreen> {
                     Expanded(
                       child: TextFormField(
                         controller: _cie1Controller,
-                        decoration: const InputDecoration(labelText: 'CIE 1 (Max 50)'),
+                        decoration: const InputDecoration(
+                          labelText: 'CIE 1 (Max 50)',
+                        ),
                         keyboardType: TextInputType.number,
                       ),
                     ),
@@ -194,7 +245,9 @@ class _UploadMarksScreenState extends ConsumerState<UploadMarksScreen> {
                     Expanded(
                       child: TextFormField(
                         controller: _cie2Controller,
-                        decoration: const InputDecoration(labelText: 'CIE 2 (Max 50)'),
+                        decoration: const InputDecoration(
+                          labelText: 'CIE 2 (Max 50)',
+                        ),
                         keyboardType: TextInputType.number,
                       ),
                     ),
@@ -202,7 +255,9 @@ class _UploadMarksScreenState extends ConsumerState<UploadMarksScreen> {
                     Expanded(
                       child: TextFormField(
                         controller: _cie3Controller,
-                        decoration: const InputDecoration(labelText: 'CIE 3 (Max 50)'),
+                        decoration: const InputDecoration(
+                          labelText: 'CIE 3 (Max 50)',
+                        ),
                         keyboardType: TextInputType.number,
                       ),
                     ),
@@ -214,7 +269,9 @@ class _UploadMarksScreenState extends ConsumerState<UploadMarksScreen> {
                     Expanded(
                       child: TextFormField(
                         controller: _assignController,
-                        decoration: const InputDecoration(labelText: 'Assign (Max 10)'),
+                        decoration: const InputDecoration(
+                          labelText: 'Assign (Max 10)',
+                        ),
                         keyboardType: TextInputType.number,
                       ),
                     ),
@@ -222,7 +279,9 @@ class _UploadMarksScreenState extends ConsumerState<UploadMarksScreen> {
                     Expanded(
                       child: TextFormField(
                         controller: _labController,
-                        decoration: const InputDecoration(labelText: 'Lab (Max 20)'),
+                        decoration: const InputDecoration(
+                          labelText: 'Lab (Max 20)',
+                        ),
                         keyboardType: TextInputType.number,
                       ),
                     ),
@@ -230,7 +289,9 @@ class _UploadMarksScreenState extends ConsumerState<UploadMarksScreen> {
                     Expanded(
                       child: TextFormField(
                         controller: _seeController,
-                        decoration: const InputDecoration(labelText: 'SEE (Max 100)'),
+                        decoration: const InputDecoration(
+                          labelText: 'SEE (Max 100)',
+                        ),
                         keyboardType: TextInputType.number,
                       ),
                     ),
@@ -246,7 +307,10 @@ class _UploadMarksScreenState extends ConsumerState<UploadMarksScreen> {
                   ),
                   child: _isLoading
                       ? const CircularProgressIndicator(color: Colors.white)
-                      : const Text('Save and Upload Marks', style: TextStyle(fontWeight: FontWeight.bold)),
+                      : const Text(
+                          'Save and Upload Marks',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
                 ),
               ],
             ],

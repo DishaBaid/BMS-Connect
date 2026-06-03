@@ -20,7 +20,10 @@ class ApprovalQueueScreen extends ConsumerWidget {
           bottom: const TabBar(
             tabs: [
               Tab(text: 'Registrations', icon: Icon(Icons.person_add_outlined)),
-              Tab(text: 'Role Requests', icon: Icon(Icons.verified_user_outlined)),
+              Tab(
+                text: 'Role Requests',
+                icon: Icon(Icons.verified_user_outlined),
+              ),
             ],
           ),
         ),
@@ -35,7 +38,9 @@ class ApprovalQueueScreen extends ConsumerWidget {
                 }
                 final users = snapshot.data ?? [];
                 if (users.isEmpty) {
-                  return const Center(child: Text('No pending registration approvals.'));
+                  return const Center(
+                    child: Text('No pending registration approvals.'),
+                  );
                 }
                 return ListView.builder(
                   padding: const EdgeInsets.all(16),
@@ -43,21 +48,37 @@ class ApprovalQueueScreen extends ConsumerWidget {
                   itemBuilder: (context, index) {
                     final user = users[index];
                     return Card(
-                      margin: const EdgeInsets.bottom(12),
+                      margin: const EdgeInsets.only(bottom: 12),
                       child: ListTile(
-                        title: Text(user.name, style: const TextStyle(fontWeight: FontWeight.bold)),
-                        subtitle: Text('${user.email}\nDept: ${user.department} | Role: ${user.primaryRole.toUpperCase()}'),
+                        title: Text(
+                          user.name,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        subtitle: Text(
+                          '${user.email}\nDept: ${user.department} | Role: ${user.primaryRole.toUpperCase()}',
+                        ),
                         isThreeLine: true,
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             IconButton(
-                              icon: const Icon(Icons.check_circle, color: Colors.green),
-                              onPressed: () => repo.reviewRegistration(user.uid, 'approved', currentUserId),
+                              icon: const Icon(
+                                Icons.check_circle,
+                                color: Colors.green,
+                              ),
+                              onPressed: () => repo.reviewRegistration(
+                                user.uid,
+                                'approved',
+                                currentUserId,
+                              ),
                             ),
                             IconButton(
                               icon: const Icon(Icons.cancel, color: Colors.red),
-                              onPressed: () => repo.reviewRegistration(user.uid, 'rejected', currentUserId),
+                              onPressed: () => repo.reviewRegistration(
+                                user.uid,
+                                'rejected',
+                                currentUserId,
+                              ),
                             ),
                           ],
                         ),
@@ -76,7 +97,9 @@ class ApprovalQueueScreen extends ConsumerWidget {
                 }
                 final requests = snapshot.data ?? [];
                 if (requests.isEmpty) {
-                  return const Center(child: Text('No pending custom role requests.'));
+                  return const Center(
+                    child: Text('No pending custom role requests.'),
+                  );
                 }
                 return ListView.builder(
                   padding: const EdgeInsets.all(16),
@@ -84,7 +107,7 @@ class ApprovalQueueScreen extends ConsumerWidget {
                   itemBuilder: (context, index) {
                     final req = requests[index];
                     return Card(
-                      margin: const EdgeInsets.bottom(12),
+                      margin: const EdgeInsets.only(bottom: 12),
                       child: Padding(
                         padding: const EdgeInsets.all(16.0),
                         child: Column(
@@ -92,12 +115,17 @@ class ApprovalQueueScreen extends ConsumerWidget {
                           children: [
                             Text(
                               req.userName,
-                              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                             const SizedBox(height: 4),
                             Text(
                               'Requested: ${req.requestedRole.replaceAll('_', ' ').toUpperCase()}',
-                              style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w600),
+                              style: TextStyle(
+                                color: theme.colorScheme.primary,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                             const SizedBox(height: 8),
                             Text('Justification: "${req.justification}"'),
@@ -106,22 +134,36 @@ class ApprovalQueueScreen extends ConsumerWidget {
                               mainAxisAlignment: MainAxisAlignment.end,
                               children: [
                                 ElevatedButton.icon(
-                                  onPressed: () => repo.reviewRoleRequest(req, 'rejected', currentUserId, 'Rejected via App panel'),
+                                  onPressed: () => repo.reviewRoleRequest(
+                                    req,
+                                    'rejected',
+                                    currentUserId,
+                                    'Rejected via App panel',
+                                  ),
                                   icon: const Icon(Icons.close),
                                   label: const Text('Reject'),
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: theme.colorScheme.errorContainer,
-                                    foregroundColor: theme.colorScheme.onErrorContainer,
+                                    backgroundColor:
+                                        theme.colorScheme.errorContainer,
+                                    foregroundColor:
+                                        theme.colorScheme.onErrorContainer,
                                   ),
                                 ),
                                 const SizedBox(width: 8),
                                 ElevatedButton.icon(
-                                  onPressed: () => repo.reviewRoleRequest(req, 'approved', currentUserId, 'Approved'),
+                                  onPressed: () => repo.reviewRoleRequest(
+                                    req,
+                                    'approved',
+                                    currentUserId,
+                                    'Approved',
+                                  ),
                                   icon: const Icon(Icons.done),
                                   label: const Text('Approve'),
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: theme.colorScheme.primaryContainer,
-                                    foregroundColor: theme.colorScheme.onPrimaryContainer,
+                                    backgroundColor:
+                                        theme.colorScheme.primaryContainer,
+                                    foregroundColor:
+                                        theme.colorScheme.onPrimaryContainer,
                                   ),
                                 ),
                               ],

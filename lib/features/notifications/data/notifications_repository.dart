@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../auth/data/auth_repository.dart';
 import '../domain/system_notification.dart';
 
-final notificationsRepositoryProvider = Provider<NotificationsRepository>((ref) {
+final notificationsRepositoryProvider = Provider<NotificationsRepository>((
+  ref,
+) {
   return NotificationsRepository(ref.read(firestoreProvider));
 });
 
@@ -12,7 +14,8 @@ class NotificationsRepository {
 
   NotificationsRepository(this._firestore);
 
-  DocumentReference get _collegeRef => _firestore.collection('colleges').doc('bmsce');
+  DocumentReference get _collegeRef =>
+      _firestore.collection('colleges').doc('bmsce');
 
   // Stream notifications
   Stream<List<SystemNotification>> getNotifications(String userId) {
@@ -21,9 +24,11 @@ class NotificationsRepository {
         .where('targetUserId', isEqualTo: userId)
         .orderBy('createdAt', descending: true)
         .snapshots()
-        .map((snapshot) => snapshot.docs
-            .map((doc) => SystemNotification.fromMap(doc.data(), doc.id))
-            .toList());
+        .map(
+          (snapshot) => snapshot.docs
+              .map((doc) => SystemNotification.fromMap(doc.data(), doc.id))
+              .toList(),
+        );
   }
 
   // Stream unread count

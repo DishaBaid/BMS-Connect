@@ -28,9 +28,10 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: RouteNames.splash,
     redirect: (context, state) {
       final status = authState.status;
-      final goingToAuth = state.matchedLocation == RouteNames.login || 
-                          state.matchedLocation == RouteNames.signup || 
-                          state.matchedLocation == RouteNames.resetPassword;
+      final goingToAuth =
+          state.matchedLocation == RouteNames.login ||
+          state.matchedLocation == RouteNames.signup ||
+          state.matchedLocation == RouteNames.resetPassword;
 
       if (status == AuthStatus.loading) {
         return null; // Stay on current splash/loading route
@@ -45,7 +46,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       }
 
       if (status == AuthStatus.authenticated) {
-        if (goingToAuth || state.matchedLocation == RouteNames.splash || state.matchedLocation == RouteNames.pendingApproval) {
+        if (goingToAuth ||
+            state.matchedLocation == RouteNames.splash ||
+            state.matchedLocation == RouteNames.pendingApproval) {
           // Go to dynamic dashboard according to their role
           final role = authState.userModel?.primaryRole ?? 'student';
           switch (role) {
@@ -70,11 +73,8 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: RouteNames.splash,
-        builder: (context, state) => const Scaffold(
-          body: Center(
-            child: CircularProgressIndicator(),
-          ),
-        ),
+        builder: (context, state) =>
+            const Scaffold(body: Center(child: CircularProgressIndicator())),
       ),
       GoRoute(
         path: RouteNames.login,

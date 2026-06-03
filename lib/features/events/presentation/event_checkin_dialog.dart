@@ -26,12 +26,17 @@ class EventCheckInDialog extends StatelessWidget {
           children: [
             Text(
               'Event Check-In QR',
-              style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 8),
             Text(
               eventTitle,
-              style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                color: theme.colorScheme.primary,
+                fontWeight: FontWeight.bold,
+              ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
@@ -41,7 +46,9 @@ class EventCheckInDialog extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: theme.colorScheme.outline.withOpacity(0.3)),
+                border: Border.all(
+                  color: theme.colorScheme.outline.withOpacity(0.3),
+                ),
               ),
               child: Image.network(
                 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=$qrPayload',
@@ -52,7 +59,11 @@ class EventCheckInDialog extends StatelessWidget {
                     height: 200,
                     width: 200,
                     color: Colors.grey.shade100,
-                    child: const Icon(Icons.qr_code_2, size: 80, color: Colors.grey),
+                    child: const Icon(
+                      Icons.qr_code_2,
+                      size: 80,
+                      color: Colors.grey,
+                    ),
                   );
                 },
               ),
@@ -60,7 +71,9 @@ class EventCheckInDialog extends StatelessWidget {
             const SizedBox(height: 20),
             Text(
               'Present this QR code to the Event Coordinator at the venue to verify your registration.',
-              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),

@@ -12,7 +12,8 @@ class LeaveRepository {
 
   LeaveRepository(this._firestore);
 
-  DocumentReference get _collegeRef => _firestore.collection('colleges').doc('bmsce');
+  DocumentReference get _collegeRef =>
+      _firestore.collection('colleges').doc('bmsce');
 
   // Submit new leave application
   Future<void> applyLeave({
@@ -43,9 +44,11 @@ class LeaveRepository {
         .collection('leave_applications')
         .where('studentId', isEqualTo: studentId)
         .snapshots()
-        .map((snapshot) => snapshot.docs
-            .map((doc) => LeaveApplication.fromMap(doc.data(), doc.id))
-            .toList());
+        .map(
+          (snapshot) => snapshot.docs
+              .map((doc) => LeaveApplication.fromMap(doc.data(), doc.id))
+              .toList(),
+        );
   }
 
   // Stream pending leaves for HOD / reviewers
@@ -55,9 +58,11 @@ class LeaveRepository {
         .where('department', isEqualTo: department)
         .where('status', isEqualTo: 'pending')
         .snapshots()
-        .map((snapshot) => snapshot.docs
-            .map((doc) => LeaveApplication.fromMap(doc.data(), doc.id))
-            .toList());
+        .map(
+          (snapshot) => snapshot.docs
+              .map((doc) => LeaveApplication.fromMap(doc.data(), doc.id))
+              .toList(),
+        );
   }
 
   // Review leave application
@@ -69,7 +74,7 @@ class LeaveRepository {
     required String comments,
   }) async {
     final batch = _firestore.batch();
-    
+
     final leaveRef = _collegeRef.collection('leave_applications').doc(leaveId);
     batch.update(leaveRef, {
       'status': status,
@@ -82,7 +87,8 @@ class LeaveRepository {
     batch.set(notifRef, {
       'targetUserId': studentId,
       'title': 'Leave Request Updated',
-      'message': 'Your leave application has been ${status.toUpperCase()}. Comments: "$comments"',
+      'message':
+          'Your leave application has been ${status.toUpperCase()}. Comments: "$comments"',
       'type': 'leave',
       'isRead': false,
       'createdAt': FieldValue.serverTimestamp(),

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "358296292783",
+    "project_id": "bms-connect-c55b9",
+    "storage_bucket": "bms-connect-c55b9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:358296292783:android:0e6bbe1cbb5343dd48735a",
+        "android_client_info": {
+          "package_name": "com.example.mad_lab"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAWrVm3aPR9VYpJMdy8ittyntUZf3NKA-Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
