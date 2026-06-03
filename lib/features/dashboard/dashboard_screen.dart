@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../auth/presentation/auth_state_provider.dart';
 import '../user_management/presentation/request_role_sheet.dart';
+import '../notifications/data/notifications_repository.dart';
 
 class DashboardScreen extends ConsumerWidget {
   final String role;
@@ -17,6 +18,21 @@ class DashboardScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text('${role.toUpperCase()} Dashboard'),
         actions: [
+          // Dynamic Notification Badge
+          StreamBuilder<int>(
+            stream: ref.watch(notificationsRepositoryProvider).getUnreadCount(authState.userModel?.uid ?? ''),
+            builder: (context, snapshot) {
+              final count = snapshot.data ?? 0;
+              return Badge(
+                isLabelVisible: count > 0,
+                label: Text('$count'),
+                child: IconButton(
+                  icon: const Icon(Icons.notifications_outlined),
+                  onPressed: () => GoRouter.of(context).push('/notifications'),
+                ),
+              );
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.logout),
             onPressed: () => ref.read(authStateProvider.notifier).logout(),
@@ -107,7 +123,7 @@ class DashboardScreen extends ConsumerWidget {
       actions.addAll([
         _ActionItem(Icons.edit_calendar_rounded, 'Mark Attendance', () => GoRouter.of(context).push('/mark-attendance')),
         _ActionItem(Icons.grade_rounded, 'Upload Marks', () => GoRouter.of(context).push('/upload-marks')),
-        _ActionItem(Icons.event_available, 'College Events', () => GoRouter.of(context).push('/events')),
+        _ActionItem(Icons.campaign_rounded, 'Circular Notices', () => GoRouter.of(context).push('/notices')),
         _ActionItem(Icons.security_outlined, 'Request Role', () {
           showModalBottomSheet(
             context: context,
@@ -124,7 +140,7 @@ class DashboardScreen extends ConsumerWidget {
         _ActionItem(Icons.bar_chart_rounded, 'Dept Attendance', () => GoRouter.of(context).push('/view-attendance')),
         _ActionItem(Icons.verified_user_rounded, 'Role Approvals', () => GoRouter.of(context).push('/approvals')),
         _ActionItem(Icons.task_alt_rounded, 'Leave Approvals', () => GoRouter.of(context).push('/leaves')),
-        _ActionItem(Icons.campaign_rounded, 'Publish Circular', () {}),
+        _ActionItem(Icons.campaign_rounded, 'Publish Circular', () => GoRouter.of(context).push('/notices')),
       ]);
     } else {
       // Admin

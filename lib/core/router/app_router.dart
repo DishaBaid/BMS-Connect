@@ -17,6 +17,8 @@ import '../../features/academics/presentation/academics_screen.dart';
 import '../../features/leave_management/presentation/leaves_screen.dart';
 import '../../features/leave_management/presentation/apply_leave_screen.dart';
 import '../../features/events/presentation/events_screen.dart';
+import '../../features/notices/presentation/notices_screen.dart';
+import '../../features/notifications/presentation/notifications_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final authState = ref.watch(authStateProvider);
@@ -132,6 +134,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RouteNames.events,
         builder: (context, state) => const EventsScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.notices,
+        builder: (context, state) => const NoticesScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.notifications,
+        builder: (context, state) => const NotificationsScreen(),
       ),
     ],
   );
