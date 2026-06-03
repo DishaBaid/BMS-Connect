@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../auth/presentation/auth_state_provider.dart';
+import '../user_management/presentation/request_role_sheet.dart';
 
 class DashboardScreen extends ConsumerWidget {
   final String role;
@@ -89,26 +91,43 @@ class DashboardScreen extends ConsumerWidget {
         _ActionItem(Icons.calendar_month_outlined, 'Attendance', () {}),
         _ActionItem(Icons.analytics_outlined, 'Academics', () {}),
         _ActionItem(Icons.article_outlined, 'Apply Leave', () {}),
-        _ActionItem(Icons.event_note, 'Events', () {}),
+        _ActionItem(Icons.security_outlined, 'Request Role', () {
+          showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+            ),
+            builder: (context) => const RequestRoleSheet(),
+          );
+        }),
       ]);
     } else if (role == 'teacher') {
       actions.addAll([
         _ActionItem(Icons.edit_calendar_rounded, 'Mark Attendance', () {}),
         _ActionItem(Icons.grade_rounded, 'Upload Marks', () {}),
-        _ActionItem(Icons.notifications_active, 'Post Notice', () {}),
-        _ActionItem(Icons.event_available, 'College Events', () {}),
+        _ActionItem(Icons.security_outlined, 'Request Role', () {
+          showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+            ),
+            builder: (context) => const RequestRoleSheet(),
+          );
+        }),
       ]);
     } else if (role == 'hod') {
       actions.addAll([
         _ActionItem(Icons.bar_chart_rounded, 'Dept Attendance', () {}),
-        _ActionItem(Icons.verified_user_rounded, 'Role Approvals', () {}),
+        _ActionItem(Icons.verified_user_rounded, 'Role Approvals', () => GoRouter.of(context).push('/approvals')),
         _ActionItem(Icons.task_alt_rounded, 'Leave Approvals', () {}),
         _ActionItem(Icons.campaign_rounded, 'Publish Circular', () {}),
       ]);
     } else {
       // Admin
       actions.addAll([
-        _ActionItem(Icons.people_outline_rounded, 'User Approval Queue', () {}),
+        _ActionItem(Icons.people_outline_rounded, 'User Approval Queue', () => GoRouter.of(context).push('/approvals')),
         _ActionItem(Icons.manage_accounts_rounded, 'Role Manager', () {}),
         _ActionItem(Icons.admin_panel_settings_rounded, 'System Settings', () {}),
         _ActionItem(Icons.analytics_rounded, 'Audit Logs', () {}),

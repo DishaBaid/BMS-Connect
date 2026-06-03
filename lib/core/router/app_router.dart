@@ -9,6 +9,7 @@ import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/signup_screen.dart';
 import '../../features/auth/presentation/pending_approval_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
+import '../../features/user_management/presentation/approval_queue_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final authState = ref.watch(authStateProvider);
@@ -92,6 +93,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RouteNames.adminDashboard,
         builder: (context, state) => const DashboardScreen(role: 'admin'),
+      ),
+      GoRoute(
+        path: RouteNames.approvalQueue,
+        builder: (context, state) => const ApprovalQueueScreen(),
       ),
     ],
   );
