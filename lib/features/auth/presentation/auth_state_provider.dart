@@ -58,7 +58,6 @@ class AuthStateNotifier extends Notifier<AuthState> {
   }
 
   Future<void> reloadUser(String uid) async {
-    state = AuthState.loading();
     try {
       final userModel = await _repository.getUserData(uid);
       if (userModel == null) {
