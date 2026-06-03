@@ -91,6 +91,7 @@ class DashboardScreen extends ConsumerWidget {
         _ActionItem(Icons.calendar_month_outlined, 'Attendance', () => GoRouter.of(context).push('/view-attendance')),
         _ActionItem(Icons.analytics_outlined, 'Academics', () => GoRouter.of(context).push('/academics')),
         _ActionItem(Icons.article_outlined, 'Apply Leave', () => GoRouter.of(context).push('/leaves')),
+        _ActionItem(Icons.event_note, 'Events', () => GoRouter.of(context).push('/events')),
         _ActionItem(Icons.security_outlined, 'Request Role', () {
           showModalBottomSheet(
             context: context,
@@ -106,6 +107,7 @@ class DashboardScreen extends ConsumerWidget {
       actions.addAll([
         _ActionItem(Icons.edit_calendar_rounded, 'Mark Attendance', () => GoRouter.of(context).push('/mark-attendance')),
         _ActionItem(Icons.grade_rounded, 'Upload Marks', () => GoRouter.of(context).push('/upload-marks')),
+        _ActionItem(Icons.event_available, 'College Events', () => GoRouter.of(context).push('/events')),
         _ActionItem(Icons.security_outlined, 'Request Role', () {
           showModalBottomSheet(
             context: context,

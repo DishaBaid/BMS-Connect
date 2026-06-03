@@ -16,6 +16,7 @@ import '../../features/academics/presentation/upload_marks_screen.dart';
 import '../../features/academics/presentation/academics_screen.dart';
 import '../../features/leave_management/presentation/leaves_screen.dart';
 import '../../features/leave_management/presentation/apply_leave_screen.dart';
+import '../../features/events/presentation/events_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final authState = ref.watch(authStateProvider);
@@ -127,6 +128,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RouteNames.leaveApply,
         builder: (context, state) => const ApplyLeaveScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.events,
+        builder: (context, state) => const EventsScreen(),
       ),
     ],
   );
