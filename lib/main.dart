@@ -1,20 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'app.dart';
 
-void main() {
-  runApp(const MainApp());
-}
-
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
-      ),
-    );
-  }
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Firebase configuration should be initialized here.
+  // Since we are mocking firebase configuration bindings during building phases, 
+  // we initialize the ProviderScope to run client interfaces directly.
+  
+  runApp(
+    const ProviderScope(
+      child: BMSConnectApp(),
+    ),
+  );
 }

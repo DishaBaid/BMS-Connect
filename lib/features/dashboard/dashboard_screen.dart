@@ -1,0 +1,162 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../auth/presentation/auth_state_provider.dart';
+
+class DashboardScreen extends ConsumerWidget {
+  final String role;
+  const DashboardScreen({super.key, required this.role});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authState = ref.watch(authStateProvider);
+    final theme = Theme.of(context);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('${role.toUpperCase()} Dashboard'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: () => ref.read(authStateProvider.notifier).logout(),
+          ),
+        ],
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Welcome Card
+            Card(
+              color: theme.colorScheme.primaryContainer,
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 30,
+                      backgroundColor: theme.colorScheme.primary,
+                      child: Text(
+                        (authState.userModel?.name ?? 'U').substring(0, 1).toUpperCase(),
+                        style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Welcome, ${authState.userModel?.name ?? "User"}!',
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: theme.colorScheme.onPrimaryContainer,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            'Dept: ${authState.userModel?.department ?? "N/A"} | Role: ${authState.userModel?.primaryRole.toUpperCase()}',
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onPrimaryContainer.withOpacity(0.8),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+            Text(
+              'Quick Actions',
+              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 12),
+            _buildGridActions(context, theme),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGridActions(BuildContext context, ThemeData theme) {
+    // Basic dynamic action menus
+    final actions = <_ActionItem>[];
+
+    if (role == 'student') {
+      actions.addAll([
+        _ActionItem(Icons.calendar_month_outlined, 'Attendance', () {}),
+        _ActionItem(Icons.analytics_outlined, 'Academics', () {}),
+        _ActionItem(Icons.article_outlined, 'Apply Leave', () {}),
+        _ActionItem(Icons.event_note, 'Events', () {}),
+      ]);
+    } else if (role == 'teacher') {
+      actions.addAll([
+        _ActionItem(Icons.edit_calendar_rounded, 'Mark Attendance', () {}),
+        _ActionItem(Icons.grade_rounded, 'Upload Marks', () {}),
+        _ActionItem(Icons.notifications_active, 'Post Notice', () {}),
+        _ActionItem(Icons.event_available, 'College Events', () {}),
+      ]);
+    } else if (role == 'hod') {
+      actions.addAll([
+        _ActionItem(Icons.bar_chart_rounded, 'Dept Attendance', () {}),
+        _ActionItem(Icons.verified_user_rounded, 'Role Approvals', () {}),
+        _ActionItem(Icons.task_alt_rounded, 'Leave Approvals', () {}),
+        _ActionItem(Icons.campaign_rounded, 'Publish Circular', () {}),
+      ]);
+    } else {
+      // Admin
+      actions.addAll([
+        _ActionItem(Icons.people_outline_rounded, 'User Approval Queue', () {}),
+        _ActionItem(Icons.manage_accounts_rounded, 'Role Manager', () {}),
+        _ActionItem(Icons.admin_panel_settings_rounded, 'System Settings', () {}),
+        _ActionItem(Icons.analytics_rounded, 'Audit Logs', () {}),
+      ]);
+    }
+
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+        childAspectRatio: 1.4,
+      ),
+      itemCount: actions.length,
+      itemBuilder: (context, index) {
+        final item = actions[index];
+        return Card(
+          elevation: 0,
+          child: InkWell(
+            onTap: item.onTap,
+            borderRadius: BorderRadius.circular(16),
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(item.icon, size: 32, color: theme.colorScheme.primary),
+                  const SizedBox(height: 8),
+                  Text(
+                    item.title,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _ActionItem {
+  final IconData icon;
+  final String title;
+  final VoidCallback onTap;
+  _ActionItem(this.icon, this.title, this.onTap);
+}
