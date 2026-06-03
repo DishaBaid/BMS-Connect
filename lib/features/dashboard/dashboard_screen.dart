@@ -90,7 +90,7 @@ class DashboardScreen extends ConsumerWidget {
       actions.addAll([
         _ActionItem(Icons.calendar_month_outlined, 'Attendance', () => GoRouter.of(context).push('/view-attendance')),
         _ActionItem(Icons.analytics_outlined, 'Academics', () => GoRouter.of(context).push('/academics')),
-        _ActionItem(Icons.article_outlined, 'Apply Leave', () {}),
+        _ActionItem(Icons.article_outlined, 'Apply Leave', () => GoRouter.of(context).push('/leaves')),
         _ActionItem(Icons.security_outlined, 'Request Role', () {
           showModalBottomSheet(
             context: context,
@@ -121,7 +121,7 @@ class DashboardScreen extends ConsumerWidget {
       actions.addAll([
         _ActionItem(Icons.bar_chart_rounded, 'Dept Attendance', () => GoRouter.of(context).push('/view-attendance')),
         _ActionItem(Icons.verified_user_rounded, 'Role Approvals', () => GoRouter.of(context).push('/approvals')),
-        _ActionItem(Icons.task_alt_rounded, 'Leave Approvals', () {}),
+        _ActionItem(Icons.task_alt_rounded, 'Leave Approvals', () => GoRouter.of(context).push('/leaves')),
         _ActionItem(Icons.campaign_rounded, 'Publish Circular', () {}),
       ]);
     } else {
