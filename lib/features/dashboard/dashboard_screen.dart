@@ -148,7 +148,7 @@ class DashboardScreen extends ConsumerWidget {
         _ActionItem(Icons.people_outline_rounded, 'User Approval Queue', () => GoRouter.of(context).push('/approvals')),
         _ActionItem(Icons.manage_accounts_rounded, 'Role Manager', () {}),
         _ActionItem(Icons.admin_panel_settings_rounded, 'System Settings', () {}),
-        _ActionItem(Icons.analytics_rounded, 'Audit Logs', () {}),
+        _ActionItem(Icons.analytics_rounded, 'Audit Logs', () => GoRouter.of(context).push('/analytics')),
       ]);
     }
 
