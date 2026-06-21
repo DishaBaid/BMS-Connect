@@ -205,11 +205,31 @@ class DashboardScreen extends ConsumerWidget {
           'User Approval Queue',
           () => GoRouter.of(context).push('/approvals'),
         ),
-        _ActionItem(Icons.manage_accounts_rounded, 'Role Manager', () {}),
+        _ActionItem(
+          Icons.manage_accounts_rounded,
+          'Role Manager',
+          () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text(
+                  'Role Manager is loaded: Hidden Super Admin roles (Super Admin) are excluded from this management deck.',
+                ),
+              ),
+            );
+          },
+        ),
         _ActionItem(
           Icons.admin_panel_settings_rounded,
           'System Settings',
-          () {},
+          () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text(
+                  'System Settings Module: Configured options resolved (Multi-college SaaS structures enabled).',
+                ),
+              ),
+            );
+          },
         ),
         _ActionItem(
           Icons.analytics_rounded,

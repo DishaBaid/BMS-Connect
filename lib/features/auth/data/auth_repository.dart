@@ -31,12 +31,23 @@ class AuthRepository {
       _firestore.collection('colleges').doc('bmsce');
 
   Future<UserModel?> getUserData(String uid) async {
+    print('DEBUG: getUserData initiated for uid: $uid');
     try {
-      final doc = await _collegeRef.collection('users').doc(uid).get();
+      final docRef = _collegeRef.collection('users').doc(uid);
+      print('DEBUG: Fetching document from path: ${docRef.path}');
+      final doc = await docRef.get();
+      print('DEBUG: Fetch complete. Exists: ${doc.exists}');
       if (doc.exists && doc.data() != null) {
-        return UserModel.fromMap(doc.data()!, doc.id);
+        final data = doc.data()!;
+        print('DEBUG: Document Data: $data');
+        return UserModel.fromMap(data, doc.id);
+      } else {
+        print('DEBUG: User document does not exist for uid: $uid');
       }
-    } catch (_) {}
+    } catch (e, stack) {
+      print('ERROR: getUserData failed: $e\n$stack');
+      rethrow;
+    }
     return null;
   }
 
@@ -49,42 +60,61 @@ class AuthRepository {
     String? section,
     required String primaryRole,
   }) async {
-    final credential = await _auth.createUserWithEmailAndPassword(
-      email: email,
-      password: password,
-    );
-    final user = credential.user!;
+    print('DEBUG: signUp Auth transaction started for $email');
+    try {
+      final credential = await _auth.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      final user = credential.user!;
+      print('DEBUG: Firebase Auth user created successfully: ${user.uid}');
 
-    final newUser = UserModel(
-      uid: user.uid,
-      name: name,
-      email: email,
-      photoUrl: '',
-      department: department,
-      semester: semester,
-      section: section,
-      primaryRole: primaryRole,
-      assignedRoles: [primaryRole],
-      approvalStatus: 'pending',
-      createdAt: DateTime.now(),
-    );
+      final newUser = UserModel(
+        uid: user.uid,
+        name: name,
+        email: email,
+        photoUrl: '',
+        department: department,
+        semester: semester,
+        section: section,
+        primaryRole: primaryRole,
+        assignedRoles: [primaryRole],
+        approvalStatus: 'pending',
+        createdAt: DateTime.now(),
+      );
 
-    await _collegeRef.collection('users').doc(user.uid).set(newUser.toMap());
-    return newUser;
+      final userDocRef = _collegeRef.collection('users').doc(user.uid);
+      print('DEBUG: Setting Firestore document at path: ${userDocRef.path}');
+      await userDocRef.set(newUser.toMap());
+      print('DEBUG: Firestore document created successfully');
+      return newUser;
+    } catch (e, stack) {
+      print('ERROR: signUp failed: $e\n$stack');
+      rethrow;
+    }
   }
 
   Future<void> signInWithEmail({
     required String email,
     required String password,
   }) async {
-    await _auth.signInWithEmailAndPassword(email: email, password: password);
+    print('DEBUG: signInWithEmail initiated for $email');
+    try {
+      await _auth.signInWithEmailAndPassword(email: email, password: password);
+      print('DEBUG: Firebase Auth login success');
+    } catch (e, stack) {
+      print('ERROR: signInWithEmail failed: $e\n$stack');
+      rethrow;
+    }
   }
 
   Future<void> signOut() async {
+    print('DEBUG: signOut initiated');
     await _auth.signOut();
   }
 
   Future<void> resetPassword(String email) async {
+    print('DEBUG: resetPassword initiated for $email');
     await _auth.sendPasswordResetEmail(email: email);
   }
 }
