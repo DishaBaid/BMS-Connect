@@ -19,6 +19,11 @@ class EventsScreen extends ConsumerWidget {
       );
     }
 
+    final canCreate = user.primaryRole == 'teacher' ||
+        user.primaryRole == 'hod' ||
+        user.primaryRole == 'admin' ||
+        user.primaryRole == 'super_admin';
+
     return Scaffold(
       appBar: AppBar(title: const Text('BMSCE Events Bulletin')),
       body: StreamBuilder(
@@ -147,6 +152,130 @@ class EventsScreen extends ConsumerWidget {
           );
         },
       ),
+      floatingActionButton: canCreate
+          ? FloatingActionButton(
+              onPressed: () => _showCreateEventDialog(context, ref, user.name),
+              tooltip: 'Create Event',
+              child: const Icon(Icons.add),
+            )
+          : null,
+    );
+  }
+
+  void _showCreateEventDialog(
+    BuildContext context,
+    WidgetRef ref,
+    String coordinatorName,
+  ) {
+    final titleController = TextEditingController();
+    final descController = TextEditingController();
+    final locController = TextEditingController();
+    DateTime selectedDate = DateTime.now().add(const Duration(days: 1));
+    String selectedCategory = 'workshop';
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              title: const Text('Create New Event'),
+              content: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TextField(
+                      controller: titleController,
+                      decoration: const InputDecoration(labelText: 'Event Title'),
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: descController,
+                      decoration: const InputDecoration(labelText: 'Description'),
+                      maxLines: 2,
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: locController,
+                      decoration: const InputDecoration(labelText: 'Location'),
+                    ),
+                    const SizedBox(height: 12),
+                    DropdownButtonFormField<String>(
+                      value: selectedCategory,
+                      decoration: const InputDecoration(labelText: 'Category'),
+                      items: ['workshop', 'cultural', 'sports', 'seminar'].map((cat) {
+                        return DropdownMenuItem(value: cat, child: Text(cat.toUpperCase()));
+                      }).toList(),
+                      onChanged: (val) {
+                        if (val != null) {
+                          setState(() => selectedCategory = val);
+                        }
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            'Date: ${selectedDate.day}/${selectedDate.month}/${selectedDate.year}',
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () async {
+                            final picked = await showDatePicker(
+                              context: context,
+                              initialDate: selectedDate,
+                              firstDate: DateTime.now(),
+                              lastDate: DateTime.now().add(const Duration(days: 365)),
+                            );
+                            if (picked != null) {
+                              setState(() => selectedDate = picked);
+                            }
+                          },
+                          child: const Text('Select Date'),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Cancel'),
+                ),
+                ElevatedButton(
+                  onPressed: () async {
+                    if (titleController.text.trim().isEmpty ||
+                        descController.text.trim().isEmpty ||
+                        locController.text.trim().isEmpty) {
+                      return;
+                    }
+                    try {
+                      await ref.read(eventsRepositoryProvider).createEvent(
+                            title: titleController.text.trim(),
+                            description: descController.text.trim(),
+                            date: selectedDate,
+                            location: locController.text.trim(),
+                            coordinator: coordinatorName,
+                            category: selectedCategory,
+                          );
+                      if (context.mounted) Navigator.pop(context);
+                    } catch (e) {
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('Error creating event: $e')),
+                        );
+                      }
+                    }
+                  },
+                  child: const Text('Create'),
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 }

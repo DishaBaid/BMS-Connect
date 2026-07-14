@@ -1,1 +1,5 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"bms-connect-c55b9","appId":"1:358296292783:android:0e6bbe1cbb5343dd48735a","fileOutput":"android/app/google-services.json"}},"ios":{"default":{"projectId":"bms-connect-c55b9","appId":"1:358296292783:ios:fd4e1a901cfc8f2548735a","uploadDebugSymbols":false,"fileOutput":"ios/Runner/GoogleService-Info.plist"}},"macos":{"default":{"projectId":"bms-connect-c55b9","appId":"1:358296292783:ios:fd4e1a901cfc8f2548735a","uploadDebugSymbols":false,"fileOutput":"macos/Runner/GoogleService-Info.plist"}},"dart":{"lib/firebase_options.dart":{"projectId":"bms-connect-c55b9","configurations":{"android":"1:358296292783:android:0e6bbe1cbb5343dd48735a","ios":"1:358296292783:ios:fd4e1a901cfc8f2548735a","macos":"1:358296292783:ios:fd4e1a901cfc8f2548735a","web":"1:358296292783:web:1d583379dbfa227a48735a"}}}}}}
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

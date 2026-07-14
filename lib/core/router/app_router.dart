@@ -56,6 +56,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               return RouteNames.studentDashboard;
             case 'teacher':
             case 'faculty':
+            case 'staff':
               return RouteNames.teacherDashboard;
             case 'hod':
               return RouteNames.hodDashboard;

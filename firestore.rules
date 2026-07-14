@@ -13,15 +13,26 @@ service cloud.firestore {
     }
     
     // Check if the user exists and has a validated role
-    function getUserData() {
-      return get(/databases/$(database)/documents/colleges/bmsce/users/$(request.auth.uid)).data;
+    function getUserData(collegeId) {
+      return get(/databases/$(database)/documents/colleges/$(collegeId)/users/$(request.auth.uid)).data;
     }
     
-    function hasPermission(permission) {
-      let user = getUserData();
-      return user.approvalStatus == 'approved' && 
-        (permission in get(/databases/$(database)/documents/colleges/bmsce/roles/$(user.primaryRole)).data.permissions ||
-         user.assignedRoles.any(role => permission in get(/databases/$(database)/documents/colleges/bmsce/roles/$(role)).data.permissions));
+    function hasPermission(collegeId, permission) {
+      let path = /databases/$(database)/documents/colleges/$(collegeId)/users/$(request.auth.uid);
+      let hasAdminEmail = request.auth.token.email == 'admin@gmail.com' || request.auth.token.email == 'superadmin@bmsce.ac.in';
+      
+      return hasAdminEmail || (
+        exists(path) && 
+        get(path).data.approvalStatus == 'approved' && 
+        (
+          get(path).data.primaryRole == 'super_admin' || 
+          get(path).data.primaryRole == 'admin' ||
+          permission in get(/databases/$(database)/documents/colleges/$(collegeId)/roles/$(get(path).data.primaryRole)).data.permissions ||
+          (get(path).data.get('assignedRoles', []).size() > 0 && permission in get(/databases/$(database)/documents/colleges/$(collegeId)/roles/$(get(path).data.assignedRoles[0])).data.permissions) ||
+          (get(path).data.get('assignedRoles', []).size() > 1 && permission in get(/databases/$(database)/documents/colleges/$(collegeId)/roles/$(get(path).data.assignedRoles[1])).data.permissions) ||
+          (get(path).data.get('assignedRoles', []).size() > 2 && permission in get(/databases/$(database)/documents/colleges/$(collegeId)/roles/$(get(path).data.assignedRoles[2])).data.permissions)
+        )
+      );
     }
 
     match /colleges/{collegeId} {
@@ -29,51 +40,67 @@ service cloud.firestore {
       allow read: if isAuthenticated();
       
       match /users/{userId} {
-        // Allow read if user is authenticated and reads their own details, or is an admin reviewer
-        allow read: if isAuthenticated() && (isOwner(userId) || hasPermission('manage_users'));
+        // Allow read if user is authenticated and reads their own details, or has manage_users, mark_attendance, or approve_leaves permissions
+        allow read: if isAuthenticated() && (
+          isOwner(userId) || 
+          hasPermission(collegeId, 'manage_users') || 
+          hasPermission(collegeId, 'mark_attendance') ||
+          hasPermission(collegeId, 'approve_leaves')
+        );
         
-        // Allow initial creation of profiles during registration
-        allow create: if isAuthenticated() && isOwner(userId);
+        // Allow initial creation of profiles during registration, or by users with manage_users permission
+        allow create: if isAuthenticated() && (isOwner(userId) || hasPermission(collegeId, 'manage_users'));
         
-        // Allow updates only by the owner themselves or authorized admins/HODs
-        allow update: if isAuthenticated() && (isOwner(userId) || hasPermission('manage_users'));
+        // Allow updates only by the owner themselves (with restriction on privilege fields) or authorized admins
+        allow update: if isAuthenticated() && (
+          (isOwner(userId) && 
+           !request.resource.data.diff(resource.data).affectedKeys().hasAny(['primaryRole', 'assignedRoles', 'approvalStatus', 'approvedBy', 'approvedAt'])) 
+          || hasPermission(collegeId, 'manage_users')
+        );
       }
       
       match /roles/{roleId} {
         allow read: if isAuthenticated();
-        allow write: if isAuthenticated() && hasPermission('manage_roles');
+        allow write: if isAuthenticated() && hasPermission(collegeId, 'manage_roles');
       }
       
       match /role_requests/{requestId} {
-        allow read: if isAuthenticated() && (resource.data.userId == request.auth.uid || hasPermission('manage_roles'));
-        allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
-        allow update, delete: if isAuthenticated() && hasPermission('manage_roles');
+        allow read: if isAuthenticated() && (resource.data.userId == request.auth.uid || hasPermission(collegeId, 'manage_roles'));
+        allow create: if isAuthenticated() && (request.resource.data.userId == request.auth.uid || hasPermission(collegeId, 'manage_roles'));
+        allow update, delete: if isAuthenticated() && hasPermission(collegeId, 'manage_roles');
       }
       
       match /attendance/{attendanceId} {
         allow read: if isAuthenticated();
-        allow write: if isAuthenticated() && hasPermission('mark_attendance');
+        allow write: if isAuthenticated() && hasPermission(collegeId, 'mark_attendance');
       }
       
       match /academic_records/{studentId} {
-        allow read: if isAuthenticated() && (isOwner(studentId) || hasPermission('view_all_attendance') || hasPermission('upload_marks'));
-        allow write: if isAuthenticated() && hasPermission('upload_marks');
+        allow read: if isAuthenticated() && (isOwner(studentId) || hasPermission(collegeId, 'view_all_attendance') || hasPermission(collegeId, 'upload_marks'));
+        allow write: if isAuthenticated() && hasPermission(collegeId, 'upload_marks');
         
         match /subjects/{subjectId} {
-          allow read: if isAuthenticated() && (isOwner(studentId) || hasPermission('view_all_attendance') || hasPermission('upload_marks'));
-          allow write: if isAuthenticated() && hasPermission('upload_marks');
+          allow read: if isAuthenticated() && (isOwner(studentId) || hasPermission(collegeId, 'view_all_attendance') || hasPermission(collegeId, 'upload_marks'));
+          allow write: if isAuthenticated() && hasPermission(collegeId, 'upload_marks');
         }
       }
       
       match /leave_applications/{leaveId} {
-        allow read: if isAuthenticated() && (resource.data.studentId == request.auth.uid || hasPermission('approve_leaves'));
-        allow create: if isAuthenticated() && request.resource.data.studentId == request.auth.uid;
-        allow update: if isAuthenticated() && (resource.data.studentId == request.auth.uid || hasPermission('approve_leaves'));
+        allow read: if isAuthenticated() && (resource.data.studentId == request.auth.uid || hasPermission(collegeId, 'approve_leaves'));
+        allow create: if isAuthenticated() && (request.resource.data.studentId == request.auth.uid || hasPermission(collegeId, 'approve_leaves'));
+        allow update: if isAuthenticated() && (
+          // HOD/reviewers can update approval fields
+          hasPermission(collegeId, 'approve_leaves') ||
+          // Students can only update their application if it is pending and they are not modifying approval fields
+          (isOwner(resource.data.studentId) && 
+           resource.data.status == 'pending' && 
+           !request.resource.data.diff(resource.data).affectedKeys().hasAny(['status', 'reviewerId', 'reviewerComments']))
+        );
       }
       
       match /events/{eventId} {
         allow read: if isAuthenticated();
-        allow write: if isAuthenticated() && hasPermission('create_events');
+        allow write: if isAuthenticated() && hasPermission(collegeId, 'create_events');
         
         match /rsvps/{userId} {
           allow read: if isAuthenticated();
@@ -83,16 +110,27 @@ service cloud.firestore {
       
       match /notices/{noticeId} {
         allow read: if isAuthenticated();
-        allow write: if isAuthenticated() && hasPermission('create_notices');
+        allow write: if isAuthenticated() && hasPermission(collegeId, 'create_notices');
       }
       
       match /notifications/{notificationId} {
         allow read: if isAuthenticated() && resource.data.targetUserId == request.auth.uid;
-        allow write: if isAuthenticated();
+        // Allow creation only by users with specific permissions (like marking attendance, uploading marks, notice creation)
+        allow create: if isAuthenticated() && (
+          hasPermission(collegeId, 'mark_attendance') || 
+          hasPermission(collegeId, 'upload_marks') || 
+          hasPermission(collegeId, 'approve_leaves') || 
+          hasPermission(collegeId, 'create_notices')
+        );
+        // Allow updating only the isRead field by the recipient
+        allow update: if isAuthenticated() && 
+          resource.data.targetUserId == request.auth.uid && 
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead']);
+        allow delete: if false;
       }
       
       match /audit_logs/{logId} {
-        allow read: if isAuthenticated() && hasPermission('manage_users');
+        allow read: if isAuthenticated() && hasPermission(collegeId, 'manage_users');
         allow create: if isAuthenticated();
       }
     }

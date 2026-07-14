@@ -18,6 +18,11 @@ class NoticesScreen extends ConsumerWidget {
       );
     }
 
+    final canCreate = user.primaryRole == 'teacher' ||
+        user.primaryRole == 'hod' ||
+        user.primaryRole == 'admin' ||
+        user.primaryRole == 'super_admin';
+
     return Scaffold(
       appBar: AppBar(title: const Text('Circulars & Notices')),
       body: StreamBuilder(
@@ -123,6 +128,118 @@ class NoticesScreen extends ConsumerWidget {
           );
         },
       ),
+      floatingActionButton: canCreate
+          ? FloatingActionButton(
+              onPressed: () => _showCreateNoticeDialog(
+                context,
+                ref,
+                user.name,
+                user.department,
+              ),
+              tooltip: 'Create Notice',
+              child: const Icon(Icons.add),
+            )
+          : null,
+    );
+  }
+
+  void _showCreateNoticeDialog(
+    BuildContext context,
+    WidgetRef ref,
+    String authorName,
+    String defaultDept,
+  ) {
+    final titleController = TextEditingController();
+    final contentController = TextEditingController();
+    String selectedCategory = 'Academic';
+    String? selectedDept = defaultDept;
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return AlertDialog(
+              title: const Text('Create New Notice'),
+              content: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TextField(
+                      controller: titleController,
+                      decoration: const InputDecoration(labelText: 'Title'),
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: contentController,
+                      decoration: const InputDecoration(labelText: 'Content'),
+                      maxLines: 3,
+                    ),
+                    const SizedBox(height: 12),
+                    DropdownButtonFormField<String>(
+                      value: selectedCategory,
+                      decoration: const InputDecoration(labelText: 'Category'),
+                      items: ['Academic', 'Event', 'Urgent'].map((cat) {
+                        return DropdownMenuItem(value: cat, child: Text(cat));
+                      }).toList(),
+                      onChanged: (val) {
+                        if (val != null) {
+                          setState(() => selectedCategory = val);
+                        }
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    DropdownButtonFormField<String?>(
+                      value: selectedDept,
+                      decoration: const InputDecoration(labelText: 'Department Filter'),
+                      items: [
+                        const DropdownMenuItem(value: null, child: Text('All/General')),
+                        ...['CSE', 'ISE', 'ECE', 'MECH'].map((dept) {
+                          return DropdownMenuItem(value: dept, child: Text(dept));
+                        }),
+                      ],
+                      onChanged: (val) {
+                        setState(() => selectedDept = val);
+                      },
+                    ),
+                  ],
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Cancel'),
+                ),
+                ElevatedButton(
+                  onPressed: () async {
+                    if (titleController.text.trim().isEmpty ||
+                        contentController.text.trim().isEmpty) {
+                      return;
+                    }
+                    try {
+                      await ref.read(noticesRepositoryProvider).createNotice(
+                            title: titleController.text.trim(),
+                            content: contentController.text.trim(),
+                            category: selectedCategory.toLowerCase(),
+                            department: selectedDept,
+                            authorName: authorName,
+                          );
+                      if (context.mounted) Navigator.pop(context);
+                    } catch (e) {
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('Error creating notice: $e')),
+                        );
+                      }
+                    }
+                  },
+                  child: const Text('Publish'),
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 }

@@ -48,7 +48,13 @@ class _MarkAttendanceScreenState extends ConsumerState<MarkAttendanceScreen> {
         _presentStudentIds.clear();
         _presentStudentIds.addAll(students.map((e) => e.uid));
       });
-    } catch (_) {}
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error loading students: $e')),
+        );
+      }
+    }
     setState(() => _isLoading = false);
   }
 
@@ -144,7 +150,12 @@ class _MarkAttendanceScreenState extends ConsumerState<MarkAttendanceScreen> {
                             )
                             .toList(),
                         onChanged: (val) {
-                          if (val != null) setState(() => _selectedDept = val);
+                          if (val != null) {
+                            setState(() {
+                              _selectedDept = val;
+                              _selectedSection = '$val-A';
+                            });
+                          }
                         },
                       ),
                     ),

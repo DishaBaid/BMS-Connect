@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../auth/presentation/auth_state_provider.dart';
 import '../user_management/presentation/request_role_sheet.dart';
 import '../notifications/data/notifications_repository.dart';
+import 'dev_data_seeder.dart';
 
 class DashboardScreen extends ConsumerWidget {
   final String role;
@@ -13,10 +14,11 @@ class DashboardScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final authState = ref.watch(authStateProvider);
     final theme = Theme.of(context);
+    final displayRole = authState.userModel?.primaryRole ?? role;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('${role.toUpperCase()} Dashboard'),
+        title: Text('${displayRole.toUpperCase()} Dashboard'),
         actions: [
           // Dynamic Notification Badge
           StreamBuilder<int>(
@@ -35,6 +37,31 @@ class DashboardScreen extends ConsumerWidget {
               );
             },
           ),
+          if (displayRole == 'admin' || displayRole == 'super_admin')
+            IconButton(
+              icon: const Icon(Icons.storage_rounded),
+              tooltip: 'Seed Demo Data',
+              onPressed: () async {
+                final messenger = ScaffoldMessenger.of(context);
+                try {
+                  messenger.showSnackBar(
+                    const SnackBar(content: Text('Seeding demo database...')),
+                  );
+                  await DevDataSeeder.seedDemoData();
+                  if (context.mounted) {
+                    messenger.showSnackBar(
+                      const SnackBar(content: Text('Demo data seeded successfully!')),
+                    );
+                  }
+                } catch (e) {
+                  if (context.mounted) {
+                    messenger.showSnackBar(
+                      SnackBar(content: Text('Seeding failed: $e')),
+                    );
+                  }
+                }
+              },
+            ),
           IconButton(
             icon: const Icon(Icons.logout),
             onPressed: () => ref.read(authStateProvider.notifier).logout(),
@@ -81,7 +108,7 @@ class DashboardScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'Dept: ${authState.userModel?.department ?? "N/A"} | Role: ${authState.userModel?.primaryRole.toUpperCase()}',
+                            'Dept: ${authState.userModel?.department ?? "N/A"} | Role: ${displayRole.toUpperCase()}',
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: theme.colorScheme.onPrimaryContainer
                                   .withOpacity(0.8),
@@ -102,18 +129,18 @@ class DashboardScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 12),
-            _buildGridActions(context, theme),
+            _buildGridActions(context, theme, displayRole),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildGridActions(BuildContext context, ThemeData theme) {
+  Widget _buildGridActions(BuildContext context, ThemeData theme, String displayRole) {
     // Basic dynamic action menus
     final actions = <_ActionItem>[];
 
-    if (role == 'student') {
+    if (displayRole == 'student') {
       actions.addAll([
         _ActionItem(
           Icons.calendar_month_outlined,
@@ -146,7 +173,7 @@ class DashboardScreen extends ConsumerWidget {
           );
         }),
       ]);
-    } else if (role == 'teacher') {
+    } else if (displayRole == 'teacher' || displayRole == 'faculty' || displayRole == 'staff') {
       actions.addAll([
         _ActionItem(
           Icons.edit_calendar_rounded,
@@ -163,6 +190,11 @@ class DashboardScreen extends ConsumerWidget {
           'Circular Notices',
           () => GoRouter.of(context).push('/notices'),
         ),
+        _ActionItem(
+          Icons.event_note_outlined,
+          'Manage Events',
+          () => GoRouter.of(context).push('/events'),
+        ),
         _ActionItem(Icons.security_outlined, 'Request Role', () {
           showModalBottomSheet(
             context: context,
@@ -174,7 +206,7 @@ class DashboardScreen extends ConsumerWidget {
           );
         }),
       ]);
-    } else if (role == 'hod') {
+    } else if (displayRole == 'hod') {
       actions.addAll([
         _ActionItem(
           Icons.bar_chart_rounded,
@@ -193,17 +225,32 @@ class DashboardScreen extends ConsumerWidget {
         ),
         _ActionItem(
           Icons.campaign_rounded,
-          'Publish Circular',
+          'Circular Notices',
           () => GoRouter.of(context).push('/notices'),
+        ),
+        _ActionItem(
+          Icons.event_note_outlined,
+          'Manage Events',
+          () => GoRouter.of(context).push('/events'),
         ),
       ]);
     } else {
-      // Admin
+      // Admin / Super Admin
       actions.addAll([
         _ActionItem(
           Icons.people_outline_rounded,
           'User Approval Queue',
           () => GoRouter.of(context).push('/approvals'),
+        ),
+        _ActionItem(
+          Icons.campaign_rounded,
+          'Circular Notices',
+          () => GoRouter.of(context).push('/notices'),
+        ),
+        _ActionItem(
+          Icons.event_note_outlined,
+          'Manage Events',
+          () => GoRouter.of(context).push('/events'),
         ),
         _ActionItem(
           Icons.manage_accounts_rounded,
@@ -212,7 +259,7 @@ class DashboardScreen extends ConsumerWidget {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text(
-                  'Role Manager is loaded: Hidden Super Admin roles (Super Admin) are excluded from this management deck.',
+                  'Role Manager is loaded: Hidden Super Admin roles (Super Admin) are excluded from this management deck. Bypassing approvals enabled.',
                 ),
               ),
             );

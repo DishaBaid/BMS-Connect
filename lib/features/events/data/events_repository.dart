@@ -71,4 +71,24 @@ class EventsRepository {
       'checkedInAt': FieldValue.serverTimestamp(),
     });
   }
+
+  // Create event
+  Future<void> createEvent({
+    required String title,
+    required String description,
+    required DateTime date,
+    required String location,
+    required String coordinator,
+    String category = 'workshop',
+  }) async {
+    await _collegeRef.collection('events').add({
+      'title': title,
+      'description': description,
+      'date': Timestamp.fromDate(date),
+      'location': location,
+      'coordinator': coordinator,
+      'category': category,
+      'rsvpCount': 0,
+    });
+  }
 }
